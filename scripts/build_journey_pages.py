@@ -71,8 +71,11 @@ def journey_page(events: list[dict], profile: dict, lang: str) -> str:
         heading = base.localized(record, "title", lang)
         abstract = (base.localized(record, "summary", lang)
                     if event["type"] == "notes" else "")
-        more = ("#writing" if event["type"] == "notes" else "#news")
-        href = base.PREFIX + "/" + more
+        slug = str(record.get("slug") or "")
+        if event["type"] == "notes" and base.SLUG_RE.fullmatch(slug):
+            href = f'{base.PREFIX}/{"zh/" if lang == "zh" else ""}notes/{slug}/'
+        else:
+            href = base.PREFIX + "/#news"
         tag = labels[event["type"]]
         cards.append(
             f'<li class="journey-entry" data-journey-item data-journey-type="{event["type"]}">'
