@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 from image_dimensions import image_size_attrs
+import workout_demo
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -570,6 +571,7 @@ def details(item: dict, profile: dict, lang: str) -> str:
     image_alt = localized(item, "image_alt", lang) or title
     media = (f'<figure class="case-cover{" has-phone-layout" if item.get("media_layout") == "phone" else ""}"><img src="{escape(safe_img)}"'
              f'{image_size_attrs(safe_img)} alt="{escape(image_alt)}" loading="eager" fetchpriority="high" decoding="async">{caption_html}</figure>') if safe_img else ""
+    demo_html = workout_demo.markup(lang) if slug == workout_demo.SLUG and item.get("published") is True else ""
     main = (
         f'<a class="case-back" href="{escape(index_path(lang))}">'
         f'{icon("bi-arrow-left")} {escape(LABELS[lang]["back"])}</a>'
@@ -588,6 +590,7 @@ def details(item: dict, profile: dict, lang: str) -> str:
         + info_section(item, lang, "approach")
         + architecture(item, lang)
         + engineering_decisions(item, lang)
+        + demo_html
         + info_section(item, lang, "outcome")
         + verification_evidence(item, lang)
         + source_traces_markup(item, lang)
@@ -602,8 +605,11 @@ def details(item: dict, profile: dict, lang: str) -> str:
         (LABELS[lang]["projects"], "https://gule7309.github.io" + index_path(lang)),
         (title, canonical),
     ])
+    page_head = head(title, summary, canonical, path["en"], path["zh"], safe_img) + breadcrumb
+    if demo_html:
+        page_head += workout_demo.head(PREFIX)
     return shell(profile, lang,
-                 head(title, summary, canonical, path["en"], path["zh"], safe_img) + breadcrumb,
+                 page_head,
                  main, path["en"], path["zh"])
 
 
