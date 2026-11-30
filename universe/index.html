@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10243e">
+  <meta name="description" content="Explore Gule Luo's connected research, projects, and working ideas in a small interactive universe.">
+  <link rel="canonical" href="https://gule7309.github.io/yuhisang.lo/universe/">
+  <meta property="og:title" content="Gule Luo — Idea Universe">
+  <meta property="og:description" content="A different way to explore research, projects, and the questions connecting them.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gule7309.github.io/yuhisang.lo/universe/">
+  <meta property="og:image" content="https://gule7309.github.io/yuhisang.lo/assets/universe-preview.svg">
+  <title>Idea Universe · Gule Luo</title>
+  <link rel="stylesheet" href="universe.css">
+</head>
+<body>
+  <a class="skip" href="#destination">Skip to destination</a>
+  <canvas id="universe-canvas" tabindex="0" aria-label="Interactive miniature universe. Use the Worlds and Places buttons for an accessible destination list."></canvas>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <header class="universe-header">
+    <a class="wordmark" id="portfolio-link" href="../"><span class="brand-mark" aria-hidden="true">g.</span><span>Gule Luo<small data-t="mode">IDEA UNIVERSE</small></span></a>
+    <nav aria-label="Universe controls">
+      <button id="worlds-button" class="quiet" type="button"><span aria-hidden="true">◌</span> <span data-t="worlds">Worlds</span></button>
+      <button id="language-button" class="quiet" type="button" aria-label="切換為繁體中文">中文</button>
+      <button id="settings-button" class="quiet icon-button" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg></button>
+    </nav>
+  </header>
+  <main>
+    <div id="orbit-hero" class="orbit-hero">
+      <p class="eyebrow" data-t="eyebrow">RESEARCH, WITH ROOM TO WANDER</p>
+      <h1 data-t="heading">A universe of<br>little questions.</h1>
+      <p class="hero-description" data-t="intro">Research, things I've built, and the ideas in between.<br>Choose a world. Stay curious.</p>
+    </div>
+    <div id="surface-title" class="surface-title" hidden>
+      <button id="universe-back" class="text-button" type="button"><span aria-hidden="true">←</span> <span data-t="universe">Universe</span></button>
+      <p id="surface-kind" class="eyebrow"></p><h1 id="surface-name"></h1><p id="surface-status"></p>
+    </div>
+    <div id="orbit-labels" class="orbit-labels" aria-hidden="true"></div>
+    <div id="landmark-markers" class="landmark-markers" hidden>
+      <button type="button" data-landmark="station"><span aria-hidden="true">⌂</span><span data-t="station">Research station</span></button>
+      <button type="button" data-landmark="experiment"><span aria-hidden="true">◇</span><span data-t="experiment">Try an experiment</span></button>
+      <button type="button" data-landmark="tower"><span aria-hidden="true">↗</span><span data-t="connections">Connected ideas</span></button>
+    </div>
+    <section id="destination" class="destination" aria-label="Selected destination" tabindex="-1">
+      <div class="destination-meta"><span id="destination-kind"></span><span id="destination-status"></span></div>
+      <h2 id="destination-title">Preparing your universe…</h2>
+      <p id="destination-summary">You can always read the research directly.</p>
+      <div class="destination-actions">
+        <button id="travel-button" class="primary" type="button" disabled><span data-t="travel">Travel to planet</span><span aria-hidden="true">↗</span></button>
+        <a id="read-directly" class="secondary-link" href="../research/" data-t="read">Read directly</a>
+      </div>
+    </section>
+    <div id="orbit-filters" class="orbit-filters" role="group" aria-label="World types">
+      <button type="button" data-kind="home" aria-pressed="true" data-t="home">Home</button>
+      <button type="button" data-kind="research" aria-pressed="false" data-t="research">Research</button>
+      <button type="button" data-kind="project" aria-pressed="false" data-t="projects">Projects</button>
+      <button type="button" data-kind="idea" aria-pressed="false" data-t="ideas">Ideas</button>
+    </div>
+    <div id="surface-controls" class="surface-controls" hidden>
+      <p id="movement-hint" class="movement-hint"></p>
+      <div class="control-row">
+        <button id="surface-action" class="primary" type="button"></button>
+        <button id="ship-button" class="quiet" type="button" data-t="returnShip">Return to ship</button>
+        <button id="globe-button" class="quiet icon-button" type="button" aria-label="Whole planet overview" aria-pressed="false">◎</button>
+        <button id="surface-read" class="quiet" type="button" data-t="read">Read directly</button>
+      </div>
+    </div>
+    <div id="joystick" class="joystick" hidden role="group" aria-label="Optional touch movement pad"><span></span></div>
+    <section id="fallback" class="fallback" hidden tabindex="-1">
+      <p class="eyebrow" data-t="sameIdeas">THE SAME IDEAS, ANOTHER WAY</p>
+      <h1 data-t="fallbackTitle">Keep exploring in words.</h1>
+      <p data-t="fallbackCopy">The 3D scene isn't available here. All research and projects are still a click away.</p>
+      <div id="fallback-links"><a href="../research/">Research</a><a href="../projects/">Projects</a><a href="../notes/">Working notes</a></div>
+      <button id="retry-button" class="primary" type="button" data-t="retry">Try again</button>
+    </section>
+  </main>
+  <div id="loading" class="loading" role="status"><span class="loading-orbit" aria-hidden="true"></span><p data-t="loading">Gathering a few little worlds…</p><a href="../research/" data-t="read">Read directly</a></div>
+  <p id="announcement" class="announcement" role="status" aria-live="polite"></p>
+  <p id="scene-announcement" class="sr-only" role="status" aria-live="polite"></p>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-head"><p id="panel-eyebrow" class="eyebrow"></p><button id="close-panel" class="quiet icon-button" type="button" aria-label="Close">×</button></div>
+    <h2 id="panel-title"></h2><div id="panel-content"></div>
+  </dialog>
+  <noscript><section class="no-script"><h1>Explore Gule Luo's ideas</h1><p>The interactive universe uses JavaScript. Every research note and project is also available as a regular page.</p><a href="../research/">Research</a> · <a href="../projects/">Projects</a> · <a href="../notes/">Working notes</a></section></noscript>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

@@ -217,7 +217,7 @@ def research_details(item: dict, profile: dict, lang: str) -> str:
         + f'<aside class="research-disclosure research-disclosure--{pub_kind}" aria-label="{base.escape(l["notice"])}">'
         + f'{base.icon("bi-info-circle")}<div><strong>{base.escape(l["notice"])}</strong>'
         + f'<p>{base.escape(description)}</p></div></aside>'
-        + actions + cover + nav_html
+        + actions + base.universe_link(slug, lang) + cover + nav_html
         + "".join(section_markup(i, name, text) for i, name, text in sections)
         + figures_html + implementation_html + references_html
         + f'<footer class="research-footer"><a href="{base.escape(archive_path(lang))}">'

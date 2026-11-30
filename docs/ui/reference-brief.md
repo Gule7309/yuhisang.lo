@@ -247,3 +247,7 @@ A researcher or technical recruiter should be able to connect a project/research
 - Keyboard: native anchors, clear focus, research TOC link to source trace; source opens a new tab with `noopener noreferrer`.
 - CI: Python static generators + security tests, CMS YAML, Node existing tests, exact URL and snippet boundary checks, no page-level overflow on 1280/390 screenshots. Playwright should actually scroll to source trace before capture; for mobile, prove the last card can be viewed.
 - Do not calculate unverified benchmarks or infer research improvements from the existence of executable code. Do not claim authenticated CMS upload or live source verification after publication.
+
+## Idea Universe extension (2026-11-30)
+
+See [universe-reference-brief.md](universe-reference-brief.md) for the approved three-frame art direction and scoped integration.

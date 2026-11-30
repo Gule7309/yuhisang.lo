@@ -1,0 +1,99 @@
+{
+  "result": "PASS",
+  "environment": "Headless Chromium / software WebGL; mobile viewport emulation, not physical phone performance",
+  "cases": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        49,
+        49,
+        49,
+        49,
+        49
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.14323556075160856,
+          0.5034473200823711,
+          0.8520706367655506
+        ],
+        "radius": 5.700000000000001,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.19017141525113934,
+          0.001764374074499272,
+          -0.029839958146408524,
+          0.9812957233695276
+        ],
+        "walkingDistance": 0.7259399999970616,
+        "frameSamples": 56,
+        "fps": 26.88172043010753,
+        "p95": 83.30000000000018,
+        "renderCalls": 95,
+        "triangles": 7550,
+        "geometries": 43,
+        "textures": 2,
+        "pixelRatio": 1,
+        "webgl": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        49,
+        49,
+        49,
+        49,
+        49
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.1147297763831844,
+          0.5141102856344318,
+          0.8500162896179975
+        ],
+        "radius": 5.700000000000001,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.1855274640817985,
+          -0.008651156016685157,
+          -0.019771951782960144,
+          0.9824020498215812
+        ],
+        "walkingDistance": 0.899819999996975,
+        "frameSamples": 47,
+        "fps": 60.002553300140434,
+        "p95": 16.799999999999727,
+        "renderCalls": 95,
+        "triangles": 7550,
+        "geometries": 43,
+        "textures": 2,
+        "pixelRatio": 1,
+        "webgl": true
+      }
+    }
+  ],
+  "errors": []
+}

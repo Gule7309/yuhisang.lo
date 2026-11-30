@@ -7,7 +7,8 @@ const path=require('node:path');
 const fs=require('node:fs');
 const allowedContent=new Set([
   'content/profile.json','content/works.json','content/news.json',
-  'content/writing.json','content/achievements.json','content/personal.json'
+  'content/writing.json','content/achievements.json','content/personal.json',
+  'content/universe.json'
 ]);
 function allowedChangedPath(file){
   const value=String(file||'');

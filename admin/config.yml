@@ -384,3 +384,35 @@ collections:
               - {name: image, label: Photo, widget: image}
               - {name: caption_en, label: Caption English, widget: string, required: false}
               - {name: caption_zh, label: Caption Chinese, widget: string, required: false}
+
+  - name: universe
+    label: Idea Universe / 思想宇宙
+    files:
+      - name: universe
+        label: World connections and appearance / 星球關聯與外觀
+        file: content/universe.json
+        format: json
+        fields:
+          - {name: schema_version, label: Schema version, widget: hidden, default: 1}
+          - {name: default_planet, label: Starting world / 起始星球, widget: string, default: home}
+          - name: metrics_endpoint
+            label: Shared visits HTTPS endpoint / 共享造訪服務
+            hint: Leave empty until the optional service is deployed. This is a public URL, never a secret.
+            widget: string
+            required: false
+          - name: relations
+            label: Curated connections / 明確關聯
+            widget: list
+            fields:
+              - {name: from, label: From planet slug, widget: string}
+              - {name: to, label: To planet slug, widget: string}
+              - {name: reason_en, label: Connection reason English, widget: text}
+              - {name: reason_zh, label: 關聯原因中文, widget: text}
+          - name: appearance
+            label: Optional appearance / 外觀設定
+            widget: list
+            required: false
+            fields:
+              - {name: slug, label: Planet slug, widget: string}
+              - {name: accent, label: Accent hex color, widget: string, default: '#9bb9ed'}
+              - {name: seed, label: Stable landscape seed, widget: number, value_type: int, min: 0}

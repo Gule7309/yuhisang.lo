@@ -72,3 +72,9 @@ Plain static HTML/CSS/JavaScript and JSON; no application database, deployment A
 **Research Journey / 研究歷程:** [English](https://gule7309.github.io/yuhisang.lo/journey/) · [繁體中文](https://gule7309.github.io/yuhisang.lo/zh/journey/). A dated, filterable history generated only from published news and research notes; it never invents months for year-only entries.
 
 **Research Hub / Digital Garden:** [English notes](https://gule7309.github.io/yuhisang.lo/notes/) · [中文研究筆記](https://gule7309.github.io/yuhisang.lo/zh/notes/). Published notes now have bilingual, canonical, independently linkable static pages with optional hand-curated related-note links.
+
+## Idea Universe — a second exploration mode
+
+`/universe/` presents the same published research, projects and working notes as explorable miniature planets, with guided spaceship arrival, landing, disembarking, spherical walking, interactive research illustrations and curated connections. The homepage uses a static preview, and detail pages link directly to their world. All existing text routes remain available without playing or loading the 3D engine.
+
+See [development and content guide](docs/universe/README.md), [approved visual brief](docs/ui/universe-reference-brief.md), and [QA evidence](docs/ui/universe-qa-report.md). Shared visitor growth is optional and disabled until its persistent service is deployed; no visitor counts are fabricated.
