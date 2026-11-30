@@ -484,6 +484,62 @@ def resource_links(item: dict, lang: str) -> str:
     return f'<div class="case-actions">{result}</div>' if result else ""
 
 
+
+def valid_update_date(value: object) -> str:
+    """An explicit actual content date; never the build date."""
+    from datetime import date
+    value = str(value or "").strip()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        return ""
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return ""
+    return value
+
+
+def project_versions(item: dict, lang: str) -> str:
+    """Show documented milestones only; no fabricated history."""
+    if item.get("category") != "project":
+        return ""
+    entries = item.get("version_history") or []
+    if not isinstance(entries, list):
+        return ""
+    current = str(item.get("current_version") or "").strip()
+    rows, seen = [], set()
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        version = str(entry.get("version") or "").strip()
+        description = localized(entry, "changes", lang).strip()
+        when = valid_update_date(entry.get("date"))
+        if not version or not description or not when or version in seen:
+            continue
+        seen.add(version)
+        source = safe_href(entry.get("evidence_url"))
+        evidence = (
+            f'<a href="{escape(source)}" target="_blank" rel="noopener noreferrer">'
+            f'{"Evidence / release" if lang == "en" else "版本證據／發布紀錄"}'
+            f' {icon("bi-box-arrow-up-right")}</a>'
+        ) if source else ""
+        is_current = version == current
+        current_badge = (f'<span class="case-version-current">'
+                         f'{"Current" if lang == "en" else "目前版本"}</span>') if is_current else ""
+        rows.append(
+            f'<li class="case-version-item"><div class="case-version-head">'
+            f'<strong>{escape(version)}</strong>{current_badge}'
+            f'<time datetime="{escape(when)}">{escape(when)}</time></div>'
+            f'<p>{escape(description)}</p>{evidence}</li>')
+    if not rows:
+        return ""
+    title = "Version history" if lang == "en" else "版本歷程"
+    intro = ("Documented public milestones; current case study remains the source of truth."
+             if lang == "en" else "僅列出已記錄的公開里程碑；目前專案介紹仍是最新實作的主要說明。")
+    return (f'<section class="case-section case-versions" id="versions">'
+            f'<h2>{escape(title)}</h2><p class="case-version-intro">{escape(intro)}</p>'
+            f'<ol class="case-version-list">{"".join(rows)}</ol></section>')
+
+
 def details(item: dict, profile: dict, lang: str) -> str:
     slug = item["slug"]
     title = localized(item, "title", lang)
@@ -520,6 +576,7 @@ def details(item: dict, profile: dict, lang: str) -> str:
         + verification_evidence(item, lang)
         + source_traces_markup(item, lang)
         + info_section(item, lang, "next_steps")
+        + project_versions(item, lang)
         + gallery(item, lang)
         + f'<footer class="case-footer"><a href="{escape(index_path(lang))}">'
         f'{icon("bi-arrow-left")} {escape(LABELS[lang]["back"])}</a></footer>'
@@ -636,18 +693,22 @@ def build() -> int:
     slugs = [p.get("slug", "") for p in projects]
     if len(set(slugs)) != len(slugs) or any(not SLUG_RE.fullmatch(s) for s in slugs):
         raise ValueError("Published project slugs must be unique and URL-safe.")
-    sitemap = [SITE + "/"]
+    sitemap = [(SITE + "/", "")]
     for language in LABELS:
         listing_rel = f'{"zh/" if language == "zh" else ""}projects/index.html'
         save(listing_rel, listing(projects, profile, language))
-        sitemap.append("https://gule7309.github.io" + index_path(language))
+        sitemap.append(("https://gule7309.github.io" + index_path(language), ""))
         for project in projects:
             rel = f'{"zh/" if language == "zh" else ""}projects/{project["slug"]}/index.html'
             save(rel, details(project, profile, language))
-            sitemap.append("https://gule7309.github.io" + paths(project["slug"])[language])
+            sitemap.append(("https://gule7309.github.io" + paths(project["slug"])[language],
+                            valid_update_date(project.get("updated_on"))))
     sitemap_xml = '<?xml version="1.0" encoding="utf-8"?>\n'
     sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    sitemap_xml += "".join(f"  <url><loc>{escape(u)}</loc></url>\n" for u in sitemap)
+    sitemap_xml += "".join(
+        f"  <url><loc>{escape(u)}</loc>" +
+        (f"<lastmod>{date}</lastmod>" if date else "") + "</url>\n"
+        for u, date in sitemap)
     sitemap_xml += "</urlset>\n"
     save("sitemap.xml", sitemap_xml)
     save("robots.txt", "User-agent: *\nAllow: /\nDisallow: /yuhisang.lo/admin/\n"
