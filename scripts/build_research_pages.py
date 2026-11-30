@@ -92,6 +92,13 @@ def meta_head(title: str, summary: str, item: dict | None, slug: str, lang: str)
     image = research_preview(item) if item is not None else ""
     header = base.head(title, summary, "https://gule7309.github.io" + path, en, zh, image,
                        page_type="website" if item is None else "article")
+    if item is not None:
+        crumbs = base.breadcrumb_schema([
+            ("Home" if lang == "en" else "首頁", base.SITE + "/"),
+            (LABELS[lang]["index"], "https://gule7309.github.io" + archive_path(lang)),
+            (title, "https://gule7309.github.io" + path),
+        ])
+        header += crumbs
     return header + f'<link rel="stylesheet" href="{base.PREFIX}/research-pages.css">'
 
 
