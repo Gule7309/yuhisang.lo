@@ -60,3 +60,11 @@ Research-in-progress entries are not presented as peer-reviewed publications. Th
 ## Architecture
 
 Plain static HTML/CSS/JavaScript and JSON; no application database, deployment API keys or server needed. Sveltia CMS is a separate static admin interface backed by GitHub. Bootstrap Icons supply accessible, recognizable social icon graphics; link labels remain readable without the icon CDN.
+
+
+### Research-first feature roadmap and project evolution
+
+- [Approved portfolio development roadmap](docs/portfolio-development-roadmap.md): Research Journey, Research Hub, Research Explainer, engineering case studies, demos, Recruiter Mode, Timeline and Digital Garden, with staged QA gates.
+- [Project versioning author guide](docs/project-versioning.md): optional documented milestones, bilingual changes, immutable release references and significant content-update dates.
+- Published Projects retain stable canonical detail URLs; archived release milestones are listed only when supported by editor-entered public evidence. No historical versions are inferred automatically.
+- Sitemap `lastmod` is emitted only when a valid, explicitly maintained significant content date exists. To measure actual search discovery, verify the domain/path property and submit the generated sitemap in Google Search Console.
