@@ -141,7 +141,7 @@
 }
 .archive-search input::placeholder { color:#646f79; }
 .archive-search input:focus-visible, .archive-search button:focus-visible {
-  outline:3px solid #8bb9e8; outline-offset:2px;
+  outline:3px solid #245f91; outline-offset:2px;
 }
 .archive-search button {
   min-height:43px; border:1px solid #dce6ee; border-radius:6px;
