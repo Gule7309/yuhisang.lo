@@ -1,6 +1,6 @@
 # Portfolio Development Roadmap — Research-first and evidence-led
 
-Status: staged implementation as of 2026-11-30. Phase 30 project version history and SEO metadata are implemented; Phase 31 Research Journey and a basic filterable Interactive Timeline are implemented. The remaining features are approved roadmap scope, **not yet deployed**. Each phase must independently pass PR CI and Pages checks; keep the existing editorial identity.
+Status: staged implementation as of 2026-11-30. Phase 30 project version history and SEO metadata are implemented; Phase 31 Research Journey and a basic filterable Interactive Timeline are implemented; Phase 32 indexable Research Hub and a minimal curated Digital Garden are implemented. The remaining features are approved roadmap scope, **not yet deployed**. Each phase must independently pass PR CI and Pages checks; keep the existing editorial identity.
 
 ## Product goal and visitor jobs
 

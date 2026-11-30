@@ -45,6 +45,8 @@ jobs:
         run: python scripts/build_research_pages.py
       - name: Generate bilingual Research Journey and update sitemap
         run: python scripts/build_journey_pages.py
+      - name: Generate bilingual research notes and Digital Garden
+        run: python scripts/build_notes_pages.py
       - name: Validate public portfolio media integrity
         run: python scripts/validate_media.py
       - name: Test generated project and research pages

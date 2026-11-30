@@ -70,3 +70,5 @@ Plain static HTML/CSS/JavaScript and JSON; no application database, deployment A
 - Sitemap `lastmod` is emitted only when a valid, explicitly maintained significant content date exists. To measure actual search discovery, verify the domain/path property and submit the generated sitemap in Google Search Console.
 
 **Research Journey / 研究歷程:** [English](https://gule7309.github.io/yuhisang.lo/journey/) · [繁體中文](https://gule7309.github.io/yuhisang.lo/zh/journey/). A dated, filterable history generated only from published news and research notes; it never invents months for year-only entries.
+
+**Research Hub / Digital Garden:** [English notes](https://gule7309.github.io/yuhisang.lo/notes/) · [中文研究筆記](https://gule7309.github.io/yuhisang.lo/zh/notes/). Published notes now have bilingual, canonical, independently linkable static pages with optional hand-curated related-note links.

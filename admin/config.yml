@@ -338,6 +338,11 @@ collections:
       - {name: body_en, label: Note English, widget: text}
       - {name: body_zh, label: Note Chinese, widget: text}
       - {name: related_url, label: Related resource URL, widget: string, required: false}
+      - name: related_notes
+        label: Linked research notes / 相關研究筆記 Slugs
+        widget: list
+        required: false
+        hint: Enter the slug of another publicly published writing note, for example missing-hypothesis. Private notes are never linked automatically.
       - {name: published, label: Public, widget: boolean, default: false}
       - {name: order, label: Display Order, widget: number, value_type: int, default: 50}
   - name: achievements

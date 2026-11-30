@@ -244,3 +244,13 @@ English: https://gule7309.github.io/yuhisang.lo/journey/
 This is generated from **published** `content/news.json` and `content/writing.json` records with explicit YYYY-MM dates. An incomplete or hidden record will not appear. Research note links lead back to the actual Writing section; no independent article route is invented. The category filters progressively enhance existing rendered HTML; the complete chronology is readable without JavaScript. The bilingual pages have their own canonical URLs and are included in the generated sitemap.
 
 Do not invent a month for year-only projects, dates for future planned work, or research outcomes that have not been verified. For recorded project versions, use the separate [versioning guide](docs/project-versioning.md).
+
+
+## Research Hub / Digital Garden (Phase 32)
+
+Public English archive: https://gule7309.github.io/yuhisang.lo/notes/  
+中文筆記：https://gule7309.github.io/yuhisang.lo/zh/notes/
+
+The static generator creates one indexable English and Traditional Chinese URL per **published** Writing/Research Note, preserving existing body, summary, date and related public source. A note is explicitly labeled a working note, not a peer-reviewed publication. Canonical, hreflang and breadcrumbs identify navigable URLs; only public notes are added to the sitemap. The previous Research Journey now links directly to each public note's full page.
+
+For hand-curated cross-links, set `related_notes` to the Slugs of **other published** notes in CMS. Hidden/nonexistent/self references are never linked. The archive search works via progressive enhancement; content is readable without JavaScript. Never expose confidential notes in public staging or infer evidence from an unfinished draft.
