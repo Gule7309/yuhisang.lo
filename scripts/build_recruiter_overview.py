@@ -95,7 +95,7 @@ def overview(works:list[dict],profile:dict,lang:str)->str:
     research_markup=[]
     for item in research_items(works):
         title=base.localized(item,"title",lang)
-        link=research.research_path(item["slug"],lang)
+        link=research.note_path(item["slug"],lang)
         research_markup.append(
             f'<li><a href="{base.escape(link)}">{base.escape(title)}</a>'
             f'<p>{base.escape(base.localized(item,"summary",lang))}</p></li>')
