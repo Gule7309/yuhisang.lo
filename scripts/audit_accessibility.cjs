@@ -70,7 +70,7 @@ async function run(){
    }
    await page.close();
   }
-  for(const route of ['research/','projects/','zh/research/','zh/projects/','journey/','zh/journey/']){
+  for(const route of ['research/','projects/','zh/research/','zh/projects/','journey/','zh/journey/','notes/','zh/notes/','notes/asking-before-acting/']){
    const page=await browser.newPage({viewport:{width:390,height:844}});
    await page.goto(root+'/'+route,{waitUntil:'domcontentloaded'});
    await checkLayout(page,route);
