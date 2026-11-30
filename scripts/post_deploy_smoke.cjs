@@ -6,6 +6,8 @@ const BASE='https://gule7309.github.io/yuhisang.lo/';
 const ROUTES=[
   {path:'',marker:'id="main"'},
   {path:'research/',marker:'</html>'},
+  {path:'research/authority-aware-agents/',marker:'data-research-explainer'},
+  {path:'zh/research/authority-aware-agents/',marker:'data-research-explainer'},
   {path:'projects/',marker:'</html>'},
   {path:'overview/',marker:'overview-grid'},
   {path:'zh/overview/',marker:'overview-grid'},

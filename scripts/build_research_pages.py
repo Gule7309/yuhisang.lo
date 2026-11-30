@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import build_project_pages as base
+import research_explainer
 from image_dimensions import image_size_attrs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -182,7 +183,10 @@ def research_details(item: dict, profile: dict, lang: str) -> str:
     figures_html = figures_markup(item, lang)
     implementation_html = base.source_traces_markup(item, lang, research=True)
     references_html = references_markup(item, lang)
+    explainer_html = research_explainer.markup(lang) if slug == research_explainer.SLUG and item.get("published") is True else ""
     toc = [(id_, label) for id_, label, _ in sections]
+    if explainer_html:
+        toc.append(("research-explainer", research_explainer.LABELS[lang]["title"]))
     if figures_html:
         toc.append(("figures", l["figures"]))
     if implementation_html:
@@ -219,11 +223,14 @@ def research_details(item: dict, profile: dict, lang: str) -> str:
         + f'<p>{base.escape(description)}</p></div></aside>'
         + actions + cover + nav_html
         + "".join(section_markup(i, name, text) for i, name, text in sections)
-        + figures_html + implementation_html + references_html
+        + explainer_html + figures_html + implementation_html + references_html
         + f'<footer class="research-footer"><a href="{base.escape(archive_path(lang))}">'
         f'{base.icon("bi-arrow-left")} {base.escape(l["back"])}</a></footer>'
     )
-    return base.shell(profile, lang, meta_head(title, summary, item, slug, lang),
+    page_head = meta_head(title, summary, item, slug, lang)
+    if explainer_html:
+        page_head += research_explainer.head(base.PREFIX)
+    return base.shell(profile, lang, page_head,
                       body, note_path(slug, "en"), note_path(slug, "zh"),
                       active="research", main_class="project-content research-content")
 

@@ -1,0 +1,10 @@
+.explainer{border-top:1px solid #dbe3ec;padding-top:1.5rem}
+.explainer [hidden]{display:none!important}
+.explainer-disclaimer{font-size:.9rem;color:#40546b}
+.explainer fieldset{margin:1rem 0;padding:1rem;border:1px solid #dbe3ec;border-radius:6px;min-width:0}
+.explainer legend,.explainer label{font-weight:600}
+.explainer-field{display:grid;gap:.35rem;margin:.75rem 0}
+.explainer select,.explainer button{font:inherit;color:#253f5c;background:#fff;border:1px solid #8294a8;border-radius:4px;padding:.6rem;min-width:0;max-width:100%;min-height:44px}
+.explainer select:focus-visible,.explainer button:focus-visible{outline:3px solid #245f91;outline-offset:3px}
+.explainer-results>div{border-left:3px solid #245f91;background:#f3f6fa;color:#20344b;padding:.8rem 1rem;margin:.6rem 0;overflow-wrap:anywhere}
+.explainer-results h3{margin:0 0 .35rem;font-size:1rem}.explainer-results p{margin:0}
