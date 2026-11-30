@@ -59,6 +59,7 @@ The sum of local runtime/data files is about 0.87 MB raw, about 0.23 MB when eac
 4. Repeated contact shadows created unnecessary draw calls. A shared material and instanced static geometry reduced the render-call count.
 5. Engine import failures previously risked an indefinite loading screen. Renderer/model imports are inside recovery handling, and context loss disposes the scene before offering reading routes.
 6. Stable screenshots wait for the camera to settle. Approach screenshots intentionally capture a moving intermediate state.
+7. Interaction checks wait for observed movement and experiment endpoints instead of fixed short delays, so slower software-rendered runners exercise the same behavior without racing the animation.
 
 ## Content and scope
 

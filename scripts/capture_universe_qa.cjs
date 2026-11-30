@@ -43,7 +43,9 @@ async function main(){
    assert.equal((await page.evaluate(()=>window.universeDiagnostics)).actorVisible,true);
    await page.locator('#universe-canvas').focus();
    const before=await page.evaluate(()=>window.universeDiagnostics.normal);
-   await page.keyboard.down('d');await page.waitForTimeout(500);await page.keyboard.up('d');
+   await page.keyboard.down('d');
+   try{await page.waitForFunction(start=>Math.hypot(...window.universeDiagnostics.normal.map((v,i)=>v-start[i]))>.02,before,{timeout:10000});}
+   finally{await page.keyboard.up('d');}
    const after=await page.evaluate(()=>window.universeDiagnostics.normal);
    assert.ok(Math.hypot(...after.map((v,i)=>v-before[i]))>.02,'Spherical keyboard movement');
    assert.ok(Math.abs(Math.hypot(...after)-1)<1e-8,'Actor remains on sphere');
@@ -60,8 +62,8 @@ async function main(){
    assert.equal(await page.locator('#experiment-toggle').count(),1);
    await page.locator('#experiment-toggle').check();await page.locator('#confirm-experiment').click();
    assert.equal((await page.evaluate(()=>window.universeDiagnostics)).experiment,true);
-   await page.waitForTimeout(700);
-   assert.ok((await page.evaluate(()=>window.universeDiagnostics)).papersX>-.20,'Documents visibly move after scope confirmation');
+   await page.waitForFunction(()=>window.universeDiagnostics?.papersX>.5,null,{timeout:15000});
+   assert.ok((await page.evaluate(()=>window.universeDiagnostics)).papersX>.5,'Documents visibly reach the authorized workspace');
    await page.locator('#reset-experiment').click();
    assert.equal((await page.evaluate(()=>window.universeDiagnostics)).experiment,false);
    await shot(page,'experiment-'+viewport.width);
@@ -73,7 +75,7 @@ async function main(){
    await page.locator('#surface-action').click();await assertState(page,'exploring');
    await page.locator('#surface-action').click();await page.locator('[data-read="experiment"]').click();
    await page.locator('#experiment-toggle').check();await page.locator('#confirm-experiment').click();
-   await page.waitForTimeout(100);
+   await page.waitForFunction(()=>window.universeDiagnostics?.missingCandidateVisible===true,null,{timeout:10000});
    assert.equal((await page.evaluate(()=>window.universeDiagnostics)).missingCandidateVisible,true);
    assert.match(await page.locator('#experiment-result').textContent(),mobile?/不代表模型/:/does not establish/);
    await page.keyboard.press('Escape');
@@ -124,7 +126,9 @@ async function main(){
   const pad=await animated.locator('#joystick').boundingBox();
   const beforePad=await animated.evaluate(()=>window.universeDiagnostics.normal);
   await animated.mouse.move(pad.x+pad.width/2,pad.y+pad.height/2);await animated.mouse.down();
-  await animated.mouse.move(pad.x+pad.width/2-20,pad.y+pad.height/2);await animated.waitForTimeout(500);await animated.mouse.up();
+  await animated.mouse.move(pad.x+pad.width/2-20,pad.y+pad.height/2);
+  try{await animated.waitForFunction(start=>Math.hypot(...window.universeDiagnostics.normal.map((v,i)=>v-start[i]))>.01,beforePad,{timeout:10000});}
+  finally{await animated.mouse.up();}
   const afterPad=await animated.evaluate(()=>window.universeDiagnostics.normal);
   assert.ok(Math.hypot(...afterPad.map((v,i)=>v-beforePad[i]))>.01,'Touch movement pad drives spherical walking');
   await shot(animated,'joystick');
