@@ -33,12 +33,27 @@ async function checkLayout(page,name){
 async function run(){
  const browser=await chromium.launch({executablePath:browserPath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
-  for(const width of [390,1280]){
+  for(const width of [320,390,1280]){
    const page=await browser.newPage({viewport:{width,height:844}});
    await page.goto(root+'/',{waitUntil:'domcontentloaded'});
    await page.waitForSelector('#about h1');
    await checkLayout(page,'home '+width);
    await accessibility(page,'home-en-'+width);
+   if(width===320){
+    // 320 CSS px approximates 200% browser zoom on a 640px-wide CSS viewport.
+    // This is a reflow proxy; real browser-zoom and text-only zoom need manual QA.
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'skip-link');
+    const skip=await page.locator('#skip-link').evaluate(el=>({
+      visible:el.getBoundingClientRect().left>=0,
+      outline:getComputedStyle(el).outlineStyle,
+      outlineWidth:parseFloat(getComputedStyle(el).outlineWidth)
+    }));
+    assert(skip.visible,'Keyboard skip link must become visible');
+    assert(skip.outline!=='none'&&skip.outlineWidth>=2,'Skip link needs a clear focus indicator');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).scrollBehavior),'auto');
+   }
    if(width===390){
     const toggle=page.locator('#nav-toggle');
     await toggle.focus();await page.keyboard.press('Enter');
@@ -60,6 +75,9 @@ async function run(){
    await page.goto(root+'/'+route,{waitUntil:'domcontentloaded'});
    await checkLayout(page,route);
    await accessibility(page,route);
+   // Narrow reflow regression: representative 640px viewport at 200% zoom.
+   await page.setViewportSize({width:320,height:700});
+   await checkLayout(page,route+' @320');
    const search=page.locator('input[data-archive-search]');
    if(await search.count()){
     await search.fill('definitely-no-matching-portfolio-item-xyz');
@@ -101,6 +119,12 @@ async function run(){
    }
    await checkLayout(page,route);
    await accessibility(page,route);
+   if(route==='admin/publish.html'){
+    await page.keyboard.press('Tab');
+    assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main-content');
+   }
+   await page.setViewportSize({width:320,height:700});
+   await checkLayout(page,route+' @320');
    await page.close();
   }
  }finally{await browser.close();}
