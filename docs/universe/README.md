@@ -65,3 +65,5 @@ A deployable optional Cloudflare Worker + D1 implementation is provided in `serv
 ## Evidence and review
 
 See `docs/ui/universe-reference-brief.md` and `docs/ui/universe-qa-report.md`. Reference art is approved direction; actual screenshots are captured from the running site. The static pipeline and interaction checks do not replace real-device performance acceptance.
+
+CI pins `playwright-core@1.62.1` and the self-contained `@sparticuz/chromium@158.0.0` QA browser, matching local 3D verification. These are test-only dependencies and are not shipped to visitors. The bundled SwiftShader libraries avoid a system Chrome/ANGLE startup failure on hosted runners.
