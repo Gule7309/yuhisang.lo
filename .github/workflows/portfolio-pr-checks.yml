@@ -32,12 +32,13 @@ jobs:
           python -c "import yaml; d=yaml.safe_load(open('admin/config.yml', encoding='utf-8')); assert len(d['collections']) >= 6"
       - name: Compile and build static project pages
         run: |
-          python -m py_compile scripts/build_project_pages.py scripts/build_research_pages.py scripts/build_journey_pages.py scripts/build_notes_pages.py scripts/build_recruiter_overview.py
+          python -m py_compile scripts/build_project_pages.py scripts/build_research_pages.py scripts/build_journey_pages.py scripts/build_notes_pages.py scripts/build_recruiter_overview.py scripts/build_universe_data.py
           python scripts/build_project_pages.py
           python scripts/build_research_pages.py
           python scripts/build_journey_pages.py
           python scripts/build_notes_pages.py
           python scripts/build_recruiter_overview.py
+          python scripts/build_universe_data.py
       - name: Check local screenshots, research SVG figures and media sources
         run: python scripts/validate_media.py
       - name: Run product and research generator tests
@@ -59,6 +60,8 @@ jobs:
           test -f overview/index.html
           test -f zh/overview/index.html
           test -f sitemap.xml
+          test -f universe/index.html
+          test -f content/universe-data.json
       - name: Install CJK font for Chinese preview
         continue-on-error: true
         run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
@@ -79,6 +82,8 @@ jobs:
             research-pages.css
             status-badges.css
             index.html
+            universe/**
+            content/universe-data.json
           if-no-files-found: error
           retention-days: 7
       - name: Capture research page preview screenshots
@@ -186,6 +191,18 @@ jobs:
           sleep 2
           BROWSER=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
           NODE_PATH=/tmp/portfolio-qa/node_modules PORTFOLIO_PREVIEW_URL=http://127.0.0.1:8770/yuhisang.lo PORTFOLIO_BROWSER="$BROWSER" node scripts/capture_homepage_ux_qa.cjs
+      - name: Verify Idea Universe travel, touch controls and fallback in Chromium
+        run: |
+          BROWSER=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          NODE_PATH=/tmp/portfolio-qa/node_modules PORTFOLIO_BROWSER="$BROWSER" node scripts/capture_universe_qa.cjs
+      - name: Upload Idea Universe interaction evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: idea-universe-qa
+          path: artifacts/uiqa/universe/
+          if-no-files-found: warn
+          retention-days: 7
       - name: Upload optional research page previews
         if: always()
         uses: actions/upload-artifact@v4
