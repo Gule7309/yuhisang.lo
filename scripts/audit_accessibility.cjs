@@ -70,7 +70,7 @@ async function run(){
    }
    await page.close();
   }
-  for(const route of ['research/','projects/','zh/research/','zh/projects/']){
+  for(const route of ['research/','projects/','zh/research/','zh/projects/','journey/','zh/journey/']){
    const page=await browser.newPage({viewport:{width:390,height:844}});
    await page.goto(root+'/'+route,{waitUntil:'domcontentloaded'});
    await checkLayout(page,route);
@@ -78,6 +78,18 @@ async function run(){
    // Narrow reflow regression: representative 640px viewport at 200% zoom.
    await page.setViewportSize({width:320,height:700});
    await checkLayout(page,route+' @320');
+   if(route.includes('journey/')){
+    const buttons=page.locator('[data-journey-filter]');
+    await page.waitForFunction(()=>document.querySelector('[data-journey-controls]')?.hidden===false);
+    await buttons.filter({has:page.locator('span')}).count(); // controls exist in both languages
+    await page.locator('[data-journey-filter="notes"]').click();
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),2);
+    assert.equal(await page.locator('[data-journey-filter="notes"]').getAttribute('aria-pressed'),'true');
+    await page.locator('[data-journey-filter="milestones"]').click();
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),2);
+    await page.locator('[data-journey-filter="all"]').click();
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),4);
+   }
    const search=page.locator('input[data-archive-search]');
    if(await search.count()){
     await search.fill('definitely-no-matching-portfolio-item-xyz');
