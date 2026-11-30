@@ -81,14 +81,16 @@ async function run(){
    if(route.includes('journey/')){
     const buttons=page.locator('[data-journey-filter]');
     await page.waitForFunction(()=>document.querySelector('[data-journey-controls]')?.hidden===false);
-    await buttons.filter({has:page.locator('span')}).count(); // controls exist in both languages
+    assert.equal(await buttons.count(),3);
+    const expectedNotes=await page.locator('[data-journey-item][data-journey-type="notes"]').count();
+    const expectedMilestones=await page.locator('[data-journey-item][data-journey-type="milestones"]').count();
     await page.locator('[data-journey-filter="notes"]').click();
-    assert.equal(await page.locator('[data-journey-item]:visible').count(),2);
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),expectedNotes);
     assert.equal(await page.locator('[data-journey-filter="notes"]').getAttribute('aria-pressed'),'true');
     await page.locator('[data-journey-filter="milestones"]').click();
-    assert.equal(await page.locator('[data-journey-item]:visible').count(),2);
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),expectedMilestones);
     await page.locator('[data-journey-filter="all"]').click();
-    assert.equal(await page.locator('[data-journey-item]:visible').count(),4);
+    assert.equal(await page.locator('[data-journey-item]:visible').count(),expectedNotes+expectedMilestones);
    }
    const search=page.locator('input[data-archive-search]');
    if(await search.count()){
