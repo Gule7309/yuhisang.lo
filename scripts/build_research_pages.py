@@ -297,6 +297,9 @@ def research_index(items: list[dict], profile: dict, lang: str) -> str:
         f'<p class="eyebrow">{base.escape(l["eyebrow"])}</p>'
         f'<h1 class="research-title">{base.escape(l["index"])}</h1>'
         f'<p class="research-lead">{base.escape(l["index_intro"])}</p>'
+        + (f'<p class="research-journey-link"><a href="{base.PREFIX}/{"zh/" if lang == "zh" else ""}journey/">'
+           f'{"Explore the research journey" if lang == "en" else "探索研究歷程"}'
+           f' {base.icon("bi-arrow-up-right")}</a></p>')
         + search_bar
         + (f'<p class="archive-result-count" data-archive-result-count '
            f'data-all-label="{base.escape(count_label)}" role="status" aria-live="polite">'
