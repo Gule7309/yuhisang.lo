@@ -30,5 +30,6 @@ jobs:
           python scripts/build_research_pages.py
           python scripts/build_journey_pages.py
           python scripts/build_notes_pages.py
+          python scripts/build_recruiter_overview.py
           python scripts/validate_media.py
           python -m unittest discover -s tests -p 'test_*.py' -v

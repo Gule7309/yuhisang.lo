@@ -6,7 +6,7 @@ function response(body,type='text/html',status=200){
  return {ok:status>=200&&status<300,status,headers:{get:()=>type},text:async()=>body};
 }
 test('smoke covers public homepage, bilingual archives and CMS',()=>{
- assert.deepEqual(ROUTES.map(x=>x.path),['','research/','projects/','journey/','notes/','notes/asking-before-acting/','zh/journey/','zh/notes/','zh/research/','zh/projects/','admin/','admin/publish.html','admin/review.html']);
+ assert.deepEqual(ROUTES.map(x=>x.path),['','research/','projects/','overview/','zh/overview/','journey/','notes/','notes/asking-before-acting/','zh/journey/','zh/notes/','zh/research/','zh/projects/','admin/','admin/publish.html','admin/review.html']);
 });
 test('checks HTTP status and HTML markers',async()=>{
  const route={path:'projects/',marker:'test'};

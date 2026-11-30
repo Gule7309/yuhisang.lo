@@ -1,0 +1,18 @@
+/* Recruiter overview: scannable evidence without duplicating the full case study. */
+.overview-content .case-lead{max-width:740px}
+.overview-disclaimer{max-width:770px;padding:12px 15px;border-left:3px solid #abc4d7;background:#f3f7fa;color:#435f76;font-size:12px;line-height:1.85;margin:8px 0 24px}
+.overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;max-width:900px}
+.overview-case{border:1px solid #dce7ee;border-radius:8px;padding:21px 20px;background:white;min-width:0}
+.overview-case h3{font-size:18px;line-height:1.4;letter-spacing:-.025em;margin:0 0 10px;color:#263d54}
+.overview-case>p{font-size:12.5px;line-height:1.8;margin:0 0 17px;color:#4b667c}
+.overview-case dl{margin:0 0 18px;padding:0}
+.overview-fact{padding:10px 0;border-top:1px solid #e9eff3}
+.overview-fact dt{font-size:11px;letter-spacing:.02em;font-weight:750;color:#486782;margin:0 0 5px}
+.overview-fact dd{margin:0;font-size:12px;line-height:1.75;color:#344f65;overflow-wrap:anywhere}
+.overview-read{font-size:12px;font-weight:700;text-underline-offset:3px}
+.overview-research ul{list-style:none;padding:0;margin:15px 0;max-width:810px}
+.overview-research li{padding:15px 0;border-bottom:1px solid #e5edf2}
+.overview-research li a{font-size:14px;font-weight:700}
+.overview-research li p{font-size:12px;margin:6px 0 0}
+.overview-content a:focus-visible{outline:3px solid #245f91;outline-offset:3px}
+@media(max-width:680px){.overview-grid{grid-template-columns:1fr}.overview-case{padding:18px}}

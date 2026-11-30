@@ -688,6 +688,9 @@ def listing(works: list[dict], profile: dict, lang: str) -> str:
             f'<p class="eyebrow">{escape(LABELS[lang]["featured"])}</p>'
             f'<h1 class="case-title">{escape(title)}</h1>'
             f'<p class="case-lead">{escape(LABELS[lang]["intro"])}</p>'
+            + (f'<p class="overview-entry"><a href="{PREFIX}/{"zh/" if lang == "zh" else ""}overview/">'
+               f'{"Engineering & Research at a Glance" if lang == "en" else "工程與研究快速導覽"} '
+               f'{icon("bi-arrow-up-right")}</a></p>')
             + search_bar + filter_bar
             + (f'<p class="archive-result-count" data-archive-result-count '
                f'data-all-label="{escape(result_label)}" role="status" aria-live="polite">'
