@@ -299,6 +299,9 @@ def research_index(items: list[dict], profile: dict, lang: str) -> str:
         f'<p class="research-lead">{base.escape(l["index_intro"])}</p>'
         + (f'<p class="research-journey-link"><a href="{base.PREFIX}/{"zh/" if lang == "zh" else ""}journey/">'
            f'{"Explore the research journey" if lang == "en" else "探索研究歷程"}'
+           f' {base.icon("bi-arrow-up-right")}</a> &nbsp;·&nbsp; '
+           f'<a href="{base.PREFIX}/{"zh/" if lang == "zh" else ""}notes/">'
+           f'{"Browse research notes" if lang == "en" else "瀏覽研究筆記"}'
            f' {base.icon("bi-arrow-up-right")}</a></p>')
         + search_bar
         + (f'<p class="archive-result-count" data-archive-result-count '
