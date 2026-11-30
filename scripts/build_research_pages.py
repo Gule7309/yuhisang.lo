@@ -310,7 +310,11 @@ def save(path: str, text: str) -> None:
     output.write_text(text, encoding="utf-8")
 
 
-def merge_sitemap(locations: list[str]) -> None:
+def merge_sitemap(locations: list[tuple[str, str]]) -> None:
+    """Append bilingual research routes and truthful optional content dates.
+
+    No lastmod is emitted when editors have not provided a substantive date.
+    """
     path = ROOT / "sitemap.xml"
     if path.exists():
         tree = ET.parse(path)
@@ -318,13 +322,24 @@ def merge_sitemap(locations: list[str]) -> None:
     else:
         root = ET.Element(f"{{{SITEMAP_NS}}}urlset")
         tree = ET.ElementTree(root)
-    existing = {el.text for el in root.findall(f".//{{{SITEMAP_NS}}}loc")}
-    for loc in locations:
-        if loc in existing:
-            continue
-        url = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
-        ET.SubElement(url, f"{{{SITEMAP_NS}}}loc").text = loc
-        existing.add(loc)
+    lookup = {}
+    for url in root.findall(f"{{{SITEMAP_NS}}}url"):
+        loc = url.find(f"{{{SITEMAP_NS}}}loc")
+        if loc is not None and loc.text:
+            lookup[loc.text] = url
+    for loc, updated_on in locations:
+        url = lookup.get(loc)
+        if url is None:
+            url = ET.SubElement(root, f"{{{SITEMAP_NS}}}url")
+            ET.SubElement(url, f"{{{SITEMAP_NS}}}loc").text = loc
+            lookup[loc] = url
+        previous = url.find(f"{{{SITEMAP_NS}}}lastmod")
+        if updated_on:
+            if previous is None:
+                previous = ET.SubElement(url, f"{{{SITEMAP_NS}}}lastmod")
+            previous.text = updated_on
+        elif previous is not None:
+            url.remove(previous)
     tree.write(path, encoding="utf-8", xml_declaration=True)
 
 
@@ -340,12 +355,13 @@ def build() -> int:
         index = archive_path(lang)
         save(f'{"zh/" if lang == "zh" else ""}research/index.html',
              research_index(research, profile, lang))
-        locs.append("https://gule7309.github.io" + index)
+        locs.append(("https://gule7309.github.io" + index, ""))
         for item in research:
             page = note_path(item["slug"], lang)
             save(f'{"zh/" if lang == "zh" else ""}research/{item["slug"]}/index.html',
                  research_details(item, profile, lang))
-            locs.append("https://gule7309.github.io" + page)
+            locs.append(("https://gule7309.github.io" + page,
+                         base.valid_update_date(item.get("updated_on"))))
     merge_sitemap(locs)
     print(f"Built {len(research)} research entries in EN/zh-Hant, updated sitemap.")
     return len(research)
