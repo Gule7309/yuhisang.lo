@@ -2,7 +2,7 @@
 .journey-content .case-lead{max-width:700px}
 .journey-filters{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 14px}
 .journey-filters[hidden],.journey-entry[hidden],.journey-empty[hidden]{display:none!important}
-.journey-filters button{border:1px solid #d9e4ec;background:#fff;color:#435e75;border-radius:6px;padding:9px 13px;min-height:40px;font:650 12px/1.5 inherit;cursor:pointer}
+.journey-filters button{border:1px solid #d9e4ec;background:#fff;color:#435e75;border-radius:6px;padding:9px 13px;min-height:40px;font:inherit;font-size:12px;font-weight:650;line-height:1.5;cursor:pointer}
 .journey-filters button[aria-pressed="true"]{color:#234d72;background:#edf4f9;border-color:#9dbad0}
 .journey-filters button:hover{border-color:#88abc5}
 .journey-filters button:focus-visible,.journey-entry a:focus-visible{outline:3px solid #245f91;outline-offset:3px}
