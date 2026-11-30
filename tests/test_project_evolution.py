@@ -80,6 +80,27 @@ class ProjectEvolutionTests(unittest.TestCase):
         finally:
             research.ROOT=old_root
 
+    def test_breadcrumb_jsonld_matches_real_navigation_and_escapes_scripts(self):
+        import json
+        import re
+        item={**ITEM,"title_en":'</script><img src=x>'}
+        markup=project.details(item, PROFILE, "en")
+        script=re.search(r'<script type="application/ld\+json">(.*?)</script>', markup)
+        self.assertIsNotNone(script)
+        data=json.loads(script.group(1))
+        self.assertEqual(data["@type"],"BreadcrumbList")
+        self.assertEqual(len(data["itemListElement"]),3)
+        self.assertEqual(data["itemListElement"][-1]["item"],
+                         "https://gule7309.github.io/yuhisang.lo/projects/sample-project/")
+        self.assertEqual(data["itemListElement"][-1]["name"], '</script><img src=x>')
+        self.assertNotIn('</script><img',script.group(1))
+        research_item={"slug":"example-research","category":"research","published":True,
+                       "title_en":"Research note","title_zh":"研究筆記",
+                       "summary_en":"A developing direction","summary_zh":"探索中的方向"}
+        html=research.research_details(research_item, PROFILE, "zh")
+        self.assertIn('"@type":"BreadcrumbList"',html)
+        self.assertNotIn('"@type":"ScholarlyArticle"',html)
+
     def test_cms_schema_contains_optional_release_fields(self):
         contents=(ROOT/"admin/config.yml").read_text(encoding="utf-8")
         for key in ["updated_on", "current_version", "version_history", "changes_en", "changes_zh", "evidence_url"]:
