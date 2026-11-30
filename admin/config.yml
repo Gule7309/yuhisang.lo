@@ -250,6 +250,27 @@ collections:
           - {label: Paused / 暫停（灰色）, value: paused}
           - {label: Other / 其他（中性）, value: default}
       - {name: year, label: Year, widget: string}
+      - name: updated_on
+        label: Last substantive content update / 內容實質更新日
+        widget: string
+        required: false
+        hint: YYYY-MM-DD. Only change this when public content actually changed; used for sitemap lastmod. Do not enter today's date simply because you published the site.
+      - name: current_version
+        label: Current project version / 目前專案版本
+        widget: string
+        required: false
+        hint: Only enter a real recorded release or milestone identifier (e.g. v1.2). Research pages do not use this field.
+      - name: version_history
+        label: Project Version History / 專案版本歷程
+        widget: list
+        required: false
+        hint: Add only real documented milestones. Historical versions do not create separate public pages or fake snapshots.
+        fields:
+          - {name: version, label: Version identifier, widget: string}
+          - {name: date, label: Milestone date YYYY-MM-DD, widget: string}
+          - {name: changes_en, label: What changed (English), widget: text}
+          - {name: changes_zh, label: 更新內容（中文）, widget: text}
+          - {name: evidence_url, label: Public release / commit / documentation URL, widget: string, required: false}
       - {name: tags, label: Tags, widget: list, required: false}
       - name: media_layout
         label: Cover display / 封面版型
