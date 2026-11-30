@@ -1,0 +1,19 @@
+/* Research Notes and Digital Garden: editorial, readable, no animated decoration. */
+.notes-content .case-lead{max-width:740px}
+.notes-disclosure{max-width:740px;color:#3c566e;background:#f4f8fa;border-left:3px solid #9ab6ca;padding:11px 15px;font-size:12px;line-height:1.9;margin:23px 0}
+.notes-date{color:#566d7e;font-size:12px;font-variant-numeric:tabular-nums;margin:8px 0}
+.notes-body{max-width:740px;font-size:14px;line-height:1.95;color:#30475c;margin:32px 0}
+.notes-body p{margin:0 0 20px}
+.notes-external{margin:0 0 28px;font-size:12.5px;font-weight:650}
+.notes-related{margin:34px 0;border-top:1px solid #e0e9ef;padding-top:21px}
+.notes-related h2{font-size:18px;letter-spacing:-.025em;color:#253f57}
+.notes-related ul{padding-left:20px;line-height:2;font-size:13px}
+.notes-card{border-bottom:1px solid #e5edf2;padding:20px 0;max-width:790px}
+.notes-card h2{font-size:19px;border:0;padding:0;line-height:1.4;letter-spacing:-.025em;margin:0 0 9px}
+.notes-card h2 a{color:#233d54}
+.notes-card>p{font-size:13px;line-height:1.8;color:#526b80;max-width:700px;margin:0 0 9px}
+.notes-card .notes-card-meta{display:flex;gap:12px;font-size:11px;color:#5c7081;margin-bottom:9px}
+.notes-read,.notes-journey{font-size:12px;font-weight:700}
+.notes-journey{margin:9px 0 20px}
+.notes-card a:focus-visible,.notes-related a:focus-visible,.notes-journey a:focus-visible{outline:3px solid #245f91;outline-offset:3px}
+@media(max-width:680px){.notes-card h2{font-size:17px}.notes-body{font-size:13.5px}}
