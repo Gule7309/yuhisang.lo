@@ -485,6 +485,22 @@ def resource_links(item: dict, lang: str) -> str:
 
 
 
+def breadcrumb_schema(crumbs: list[tuple[str, str]]) -> str:
+    """Serialize only navigable, canonical breadcrumb paths as safe JSON-LD."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": index, "name": label, "item": url}
+            for index, (label, url) in enumerate(crumbs, start=1)
+        ],
+    }
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+    # JSON-LD is embedded within an HTML script node; never allow raw </script>.
+    payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    return f'<script type="application/ld+json">{payload}</script>'
+
+
 def valid_update_date(value: object) -> str:
     """An explicit actual content date; never the build date."""
     from datetime import date
@@ -581,7 +597,13 @@ def details(item: dict, profile: dict, lang: str) -> str:
         + f'<footer class="case-footer"><a href="{escape(index_path(lang))}">'
         f'{icon("bi-arrow-left")} {escape(LABELS[lang]["back"])}</a></footer>'
     )
-    return shell(profile, lang, head(title, summary, canonical, path["en"], path["zh"], safe_img),
+    breadcrumb = breadcrumb_schema([
+        ("Home" if lang == "en" else "首頁", SITE + "/"),
+        (LABELS[lang]["projects"], "https://gule7309.github.io" + index_path(lang)),
+        (title, canonical),
+    ])
+    return shell(profile, lang,
+                 head(title, summary, canonical, path["en"], path["zh"], safe_img) + breadcrumb,
                  main, path["en"], path["zh"])
 
 
