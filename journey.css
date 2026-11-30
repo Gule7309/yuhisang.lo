@@ -1,0 +1,21 @@
+/* Research Journey — restrained editorial chronology; no decorative animation. */
+.journey-content .case-lead{max-width:700px}
+.journey-filters{display:flex;flex-wrap:wrap;gap:8px;margin:25px 0 14px}
+.journey-filters[hidden],.journey-entry[hidden],.journey-empty[hidden]{display:none!important}
+.journey-filters button{border:1px solid #d9e4ec;background:#fff;color:#435e75;border-radius:6px;padding:9px 13px;min-height:40px;font:inherit;font-size:12px;font-weight:650;line-height:1.5;cursor:pointer}
+.journey-filters button[aria-pressed="true"]{color:#234d72;background:#edf4f9;border-color:#9dbad0}
+.journey-filters button:hover{border-color:#88abc5}
+.journey-filters button:focus-visible,.journey-entry a:focus-visible{outline:3px solid #245f91;outline-offset:3px}
+.journey-filters span{margin-left:5px;color:#536c80;font-size:11px}
+.journey-count,.journey-empty{font-size:12px;line-height:1.8;color:#576f82}
+.journey-list{list-style:none;border-left:2px solid #d2e2ec;padding:0 0 0 28px;margin:24px 0 55px;max-width:790px}
+.journey-entry{position:relative;padding:0 0 29px;margin:0 0 23px;border-bottom:1px solid #e7edf1}
+.journey-entry::before{position:absolute;left:-35px;top:5px;content:"";width:10px;height:10px;border:2px solid #5b83a2;background:white;border-radius:50%}
+.journey-entry-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.journey-entry time{font-size:12px;font-weight:700;color:#45657f;font-variant-numeric:tabular-nums}
+.journey-type{font-size:10px;font-weight:700;color:#53697e;background:#f1f5f8;padding:4px 8px;border-radius:4px}
+.journey-entry h2{font-size:18px;line-height:1.45;letter-spacing:-.03em;color:#233d54;border:0;padding:0;margin:0 0 9px}
+.journey-entry p{font-size:13px;line-height:1.85;color:#4d657a;margin:0 0 11px}
+.journey-entry a{font-size:12px;font-weight:700;text-underline-offset:3px}
+@media(max-width:680px){.journey-list{padding-left:20px}.journey-entry::before{left:-27px}.journey-entry h2{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.journey-content *{scroll-behavior:auto}}

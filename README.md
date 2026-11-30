@@ -68,3 +68,5 @@ Plain static HTML/CSS/JavaScript and JSON; no application database, deployment A
 - [Project versioning author guide](docs/project-versioning.md): optional documented milestones, bilingual changes, immutable release references and significant content-update dates.
 - Published Projects retain stable canonical detail URLs; archived release milestones are listed only when supported by editor-entered public evidence. No historical versions are inferred automatically.
 - Sitemap `lastmod` is emitted only when a valid, explicitly maintained significant content date exists. To measure actual search discovery, verify the domain/path property and submit the generated sitemap in Google Search Console.
+
+**Research Journey / 研究歷程:** [English](https://gule7309.github.io/yuhisang.lo/journey/) · [繁體中文](https://gule7309.github.io/yuhisang.lo/zh/journey/). A dated, filterable history generated only from published news and research notes; it never invents months for year-only entries.

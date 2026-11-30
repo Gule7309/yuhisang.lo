@@ -7,6 +7,8 @@ const ROUTES=[
   {path:'',marker:'id="main"'},
   {path:'research/',marker:'</html>'},
   {path:'projects/',marker:'</html>'},
+  {path:'journey/',marker:'data-journey-count'},
+  {path:'zh/journey/',marker:'data-journey-count'},
   {path:'zh/research/',marker:'</html>'},
   {path:'zh/projects/',marker:'</html>'},
   {path:'admin/',marker:'sveltia-cms.js'},

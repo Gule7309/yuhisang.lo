@@ -234,3 +234,13 @@ The seeded [When2ask](https://github.com/Gule7309/When2ask) page describes an in
 
 On every future Pages deployment, `scripts/build_project_pages.py` runs first, then `scripts/build_research_pages.py` creates bilingual research routes and safely extends `sitemap.xml`.
 
+
+
+## Research Journey (Phase 31)
+
+English: https://gule7309.github.io/yuhisang.lo/journey/  
+中文: https://gule7309.github.io/yuhisang.lo/zh/journey/
+
+This is generated from **published** `content/news.json` and `content/writing.json` records with explicit YYYY-MM dates. An incomplete or hidden record will not appear. Research note links lead back to the actual Writing section; no independent article route is invented. The category filters progressively enhance existing rendered HTML; the complete chronology is readable without JavaScript. The bilingual pages have their own canonical URLs and are included in the generated sitemap.
+
+Do not invent a month for year-only projects, dates for future planned work, or research outcomes that have not been verified. For recorded project versions, use the separate [versioning guide](docs/project-versioning.md).
