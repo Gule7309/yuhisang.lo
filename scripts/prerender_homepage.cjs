@@ -9,7 +9,7 @@ const path=require('node:path');
 const vm=require('node:vm');
 const PortfolioUI=require('../ui-utils.js');
 const ROOT=path.resolve(__dirname,'..');
-const SECTION_IDS=['about','research','projects','experience','education','news','writing','achievements','personal','contact'];
+const SECTION_IDS=['about','research','projects','experience','education','news','writing','achievements','personal','universe','contact'];
 const read=name=>JSON.parse(fs.readFileSync(path.join(ROOT,'content',name+'.json'),'utf8'));
 function replaceRegion(html,id,value) {
   const start='<!-- prerender:'+id+':start -->',end='<!-- prerender:'+id+':end -->';

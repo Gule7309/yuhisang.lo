@@ -1,0 +1,17 @@
+node_modules/
+artifacts/
+__pycache__/
+*.pyc
+.DS_Store
+/research/
+/projects/
+/notes/
+/journey/
+/overview/
+/zh/
+/robots.txt
+/sitemap.xml
+/assets/generated-cv/
+services/universe-visits/wrangler.jsonc
+services/universe-visits/.wrangler/
+docs/ui/references/*.png

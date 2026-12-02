@@ -7,7 +7,7 @@ try { language = localStorage.getItem('gule-language') === 'zh' ? 'zh' : 'en'; }
 
 const labels = {
   en: {
-    about: 'About', research: 'Selected Research', projects: 'Selected Projects',
+    explore: 'Explore ↗', universe: 'My Idea Universe', about: 'About', research: 'Selected Research', projects: 'Selected Projects',
     experience: 'Experience', education: 'Education', news: 'News',
     writing: 'Writing & Research Notes', achievements: 'Awards & Credentials',
     personal: 'Beyond Research', contact: 'Contact', intro: 'About me',
@@ -26,7 +26,7 @@ const labels = {
     errorTitle: 'Content unavailable', errorMessage: 'The homepage could not load. You can still browse the research and projects archives.'
   },
   zh: {
-    about: '關於', research: '精選研究', projects: '精選專案',
+    explore: '探索宇宙 ↗', universe: '我的思想宇宙', about: '關於', research: '精選研究', projects: '精選專案',
     experience: '經歷', education: '學歷', news: '近期動態',
     writing: '研究筆記與文章', achievements: '獎項與證照',
     personal: '研究之外', contact: '聯絡', intro: '關於我',
@@ -269,6 +269,11 @@ function render() {
     const heading = document.querySelector('#personal h2');
     if (heading) heading.textContent = tr(database.personal, 'title');
   }
+  const universePath = 'universe/#lang=' + language;
+  section('universe', '<a class="universe-preview" href="' + universePath + '">' +
+    '<img src="assets/universe-preview.svg" width="280" height="180" loading="lazy" decoding="async" alt="">' +
+    '<div><p>' + (language === 'zh' ? '走進小星球，探索研究、作品與它們之間的想法。' : 'Step onto little worlds of research, projects, and connected ideas.') +
+    '</p><span>' + (language === 'zh' ? '換一種方式探索' : 'A different way to explore') + ' ↗</span></div></a>');
   const contacts = (p.email ? anchor('mailto:' + p.email, 'Email', '', 'bi-envelope') : '') +
     (p.socials || []).map((s) => anchor(s.url, s.label, '', getIcon(s.icon, s.label, s.url))).join('') +
     (p.cv_url ? anchor(p.cv_url, t.cv, '', 'bi-file-earmark-pdf') : '');

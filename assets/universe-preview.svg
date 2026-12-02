@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="180" viewBox="0 0 280 180" role="img" aria-labelledby="title">
+<title id="title">A miniature planet with a little blue and white research station</title>
+<defs><radialGradient id="sky"><stop stop-color="#345777"/><stop offset="1" stop-color="#142d48"/></radialGradient><linearGradient id="earth" x2=".7" y2="1"><stop stop-color="#e7d8b7"/><stop offset="1" stop-color="#b3a78b"/></linearGradient></defs>
+<rect width="280" height="180" rx="12" fill="url(#sky)"/>
+<g fill="#d4e2f2"><circle cx="30" cy="28" r="1"/><circle cx="249" cy="45" r="1"/><circle cx="216" cy="150" r="1"/><circle cx="57" cy="143" r=".7"/><circle cx="211" cy="24" r=".7"/></g>
+<path d="M157 85Q203 12 239 38" fill="none" stroke="#8eafd2" stroke-width="1" stroke-dasharray="3 4"/><circle cx="241" cy="38" r="13" fill="#9eadd1"/><path d="m233 31 13-4 6 10-12 8-11-5" fill="#b5c1db"/>
+<circle cx="137" cy="100" r="59" fill="url(#earth)"/><path d="m87 71 19-20 25-7 26 7 17 18 15 8-7 26-20-2-16 14-30-7-13-17-18-4Z" fill="#a7b47e"/><path d="m89 113 21-6 15 21 19-4 23 7-18 24-25 2-24-14Z" fill="#cbbd9f"/>
+<path d="m128 91 19 3 8 28" stroke="#6f96b8" stroke-width="2" stroke-dasharray="3 3" fill="none"/>
+<g><path d="m125 55 17-6 17 8v30l-17 7-17-7Z" fill="#f5eee0"/><path d="m122 56 20-10 20 11-20 9Z" fill="#769ac2"/><path d="m130 49 12-8 12 8-12 6Z" fill="#bad2e9"/><path d="m142 66 17-9v30l-17 7Z" fill="#d2d5ce"/><path d="m137 78 7-3v15l-7 2Z" fill="#d6ae6b"/><path d="m149 68 5-2v7l-5 2Z" fill="#739cc4"/></g>
+<g fill="#9d733e"><path d="M108 75h4v18h-4Z"/><path d="M174 94h4v17h-4Z"/></g>
+<path d="m109 56 12 9-3 14-12 5-10-12 4-11Z" fill="#bac26c"/><path d="m178 79 11 9-4 14-15-1-5-13Z" fill="#8fa566"/>
+<g transform="translate(105 112)"><ellipse rx="16" ry="6" fill="#9b9f98"/><path d="m-12-6 5-9 14 1 9 8-6 7-18-1Z" fill="#e9e8e0"/><path d="m-4-12 7 0 5 5-11 0Z" fill="#608cbb"/><path d="m-13-4-5-5 1-9 6 2 5 10Z" fill="#688fc0"/></g>
+</svg>
