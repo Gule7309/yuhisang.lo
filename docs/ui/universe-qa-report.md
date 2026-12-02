@@ -24,7 +24,7 @@ These are compressed, otherwise unaltered browser captures. They show functionin
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
-| CMS/content and logic tests | PASS | `node --test tests/*.test.cjs`: 68 passed; Python discovery: 65 passed |
+| CMS/content and logic tests | PASS | `node --test tests/*.test.cjs`: 72 passed; Python discovery: 65 passed |
 | Static generation | PASS | Homepage, projects, research, journey, notes, overview and universe export built successfully |
 | Existing published media | PASS | `python scripts/validate_media.py`: 11 work image references validated |
 | Desktop + mobile journey | PASS | [Machine-readable results](universe-journey-results.json); both sizes complete assisted arrival, disembark, spherical keyboard movement, guided walking, experiment, reset, connected travel and returning to orbit |
@@ -42,6 +42,10 @@ These are compressed, otherwise unaltered browser captures. They show functionin
 | 5-minute physical iPhone/Android performance | NOT TESTED | No physical handset connected; cannot certify the 55–60 FPS acceptance target |
 | Audio quality | NOT TESTED perceptually | Optional quiet Web Audio effects are off by default; no autoplay or external audio downloads |
 | Final art approval | NEEDS REVIEW | Owner-approved concept direction is implemented with procedural models and must be judged from the actual screenshots/interactive build |
+
+## Mobile performance follow-up (2026-12-02)
+
+Continuous adaptive resolution replaces the initial one-time quality decision. New regression checks cover late slowdowns, frames longer than 200ms, isolated GC stalls and the resolution floor. Repeatable high-DPR mobile-viewport profiling and device-selection research are documented in [mobile performance](universe-mobile-performance.md). Software-WebGL results do not pass the physical-phone acceptance gate.
 
 ## Rendering and payload observations
 

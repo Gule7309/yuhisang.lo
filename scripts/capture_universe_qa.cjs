@@ -121,7 +121,9 @@ async function main(){
   await animated.waitForTimeout(1200);await shot(animated,'approach-animated');
   await animated.locator('#surface-action').click();await assertState(animated,'docked');
   await animated.locator('#surface-action').click();await assertState(animated,'exploring');
-  await animated.locator('#settings-button').click();await animated.locator('#joystick-toggle').check();await animated.locator('#close-panel').click();
+  await animated.locator('#settings-button').click();await animated.locator('#joystick-toggle').check();
+  await animated.locator('#quality-select').selectOption('low');await animated.locator('#close-panel').click();
+  assert.equal((await animated.evaluate(()=>window.universeDiagnostics)).pixelRatio,.75,'Light quality uses the lowest rendering cap');
   assert.equal(await animated.locator('#joystick').isVisible(),true);
   const pad=await animated.locator('#joystick').boundingBox();
   const beforePad=await animated.evaluate(()=>window.universeDiagnostics.normal);

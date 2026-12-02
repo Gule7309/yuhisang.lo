@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-02T06:13:12.965Z",
+  "profile": {
+    "label": "before-360-cpu4",
+    "width": 360,
+    "height": 800,
+    "dpr": 2.625,
+    "cpu": 4,
+    "seconds": 120,
+    "quality": "auto"
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "dpr": 2.625,
+    "browser": "158.0.8127.0",
+    "node": "v24.22.3",
+    "hostCPUs": 9
+  },
+  "physicalPhoneAcceptance": "NOT_TESTED",
+  "limitations": [
+    "Headless Chromium with software WebGL, not an Android handset or Android emulator.",
+    "CPU multiplier is relative to this host; it does not emulate a specific phone GPU, battery or thermal throttling.",
+    "Input timing is trusted-touch delivery to observed scene motion, not end-to-end display latency."
+  ],
+  "summary": {
+    "frames": 6414,
+    "fps": 53.45213808552342,
+    "p50_ms": 16.69999999999709,
+    "p95_ms": 33.30000000000291,
+    "p99_ms": 33.40000000000873,
+    "over_50_ms": 9,
+    "over_100_ms": 0
+  },
+  "minutes": [
+    {
+      "minute": 1,
+      "frames": 3057,
+      "fps": 50.952038081523256,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 33.399999999999636,
+      "p99_ms": 33.400000000001455,
+      "over_50_ms": 8,
+      "over_100_ms": 0
+    },
+    {
+      "minute": 2,
+      "frames": 3357,
+      "fps": 55.95223808952359,
+      "p50_ms": 16.69999999999709,
+      "p95_ms": 33.30000000000291,
+      "p99_ms": 33.40000000000873,
+      "over_50_ms": 1,
+      "over_100_ms": 0
+    }
+  ],
+  "inputs": {
+    "samples": [
+      {
+        "ms": 38.20000000001164,
+        "pointer": "touch"
+      },
+      {
+        "ms": 26.899999999965075,
+        "pointer": "touch"
+      },
+      {
+        "ms": 27.400000000023283,
+        "pointer": "touch"
+      },
+      {
+        "ms": 34.70000000001164,
+        "pointer": "touch"
+      },
+      {
+        "ms": 18.599999999976717,
+        "pointer": "touch"
+      },
+      {
+        "ms": 64,
+        "pointer": "touch"
+      }
+    ],
+    "p50_ms": 34.70000000001164,
+    "p95_ms": 64
+  },
+  "longtasks": {
+    "count": 0,
+    "totalMs": 0,
+    "maxMs": 0
+  },
+  "contextLosses": 0,
+  "elapsedMs": 120025.90000000002,
+  "errors": [],
+  "snapshots": [
+    {
+      "seconds": 0.028,
+      "pixelRatio": 1.35,
+      "fps_window": 53.65136139006763,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 0,
+      "usedHeapBytes": 10200440
+    },
+    {
+      "seconds": 31.651,
+      "pixelRatio": 1.35,
+      "fps_window": 49.72567999867399,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 37.318319999874184,
+      "usedHeapBytes": 7664304
+    },
+    {
+      "seconds": 61.719,
+      "pixelRatio": 1.35,
+      "fps_window": 49.182746692460306,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 66.60305999976754,
+      "usedHeapBytes": 9653920
+    },
+    {
+      "seconds": 91.804,
+      "pixelRatio": 1.35,
+      "fps_window": 57.32739676291293,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 93.55409999965796,
+      "usedHeapBytes": 14307200
+    },
+    {
+      "seconds": 120.021,
+      "pixelRatio": 1.35,
+      "fps_window": 58.44307644354402,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 117.17495999955398,
+      "usedHeapBytes": 8540688
+    },
+    {
+      "seconds": 120.025,
+      "pixelRatio": 1.35,
+      "fps_window": 58.44307644354402,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 117.17495999955398,
+      "usedHeapBytes": 8582896
+    }
+  ]
+}

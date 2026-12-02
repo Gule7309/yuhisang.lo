@@ -1,6 +1,7 @@
 import * as T from './vendor/three.module.js';
 import {clamp,radial,angle,slerp,navigationGraph,findPath,walkable,growth,seedRandom,canTransition} from './core.mjs';
 import {v3,makeWorld,releaseWorld,ship,astronaut,attach,PAD,SPAWN,LANDMARKS} from './models.mjs';
+import {AdaptiveResolution} from './performance.mjs';
 
 const UP=new T.Vector3(0,1,0),ease=x=>x*x*(3-2*x);
 export class UniverseScene {
@@ -25,6 +26,7 @@ export class UniverseScene {
     this.raycaster=new T.Raycaster();this.pointer=new T.Vector2();
     this.path=[];this.pendingLandmark=null;this.keys=new Set();this.frames=[];
     this.normal=[...SPAWN];this.moveDistance=0;this.quality='auto';this.lastTime=0;
+    this.adaptive=new AdaptiveResolution();this.renderedFrames=0;
     this.drawStars();this.buildOrbit();this.resize();
     this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(canvas);
     this.abort=new AbortController();const signal=this.abort.signal;
@@ -45,7 +47,7 @@ export class UniverseScene {
     document.addEventListener('keyup',e=>this.keys.delete(e.key.toLowerCase()),{signal});
     canvas.addEventListener('blur',()=>this.keys.clear(),{signal});
     document.addEventListener('visibilitychange',()=>{
-      this.lastTime=0;this.keys.clear();
+      this.lastTime=0;this.keys.clear();this.adaptive.resetWindow();
       if(!document.hidden)this.schedule();
     },{signal});
     canvas.addEventListener('webglcontextlost',e=>{
@@ -95,16 +97,17 @@ export class UniverseScene {
   select(planet){if(this.state!=='orbit')return;this.selected=planet;this.layoutOrbit();this.hooks.onSelect?.(planet);}
   resize(){
     const rect=this.canvas.getBoundingClientRect();this.width=rect.width;this.height=rect.height;
-    const cap=this.quality==='low'?1:this.quality==='high'?1.7:this.pixelRatio||1.35;
+    const cap=this.quality==='low'?.75:this.quality==='high'?1.7:this.adaptive.ratio;
     this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,cap));
     this.renderer.setSize(rect.width,rect.height,false);
     this.camera.aspect=rect.width/rect.height;this.camera.updateProjectionMatrix();
   }
   setQuality(value){
-    this.quality=value;this.renderer.shadowMap.enabled=value==='high';
+    if(!['auto','low','high'].includes(value))return;
+    this.quality=value;this.adaptive.resetWindow();this.renderer.shadowMap.enabled=value==='high';
     this.renderer.shadowMap.type=T.PCFShadowMap;this.resize();
   }
-  setPaused(value){this.paused=value;this.keys.clear();this.touchMove=null;this.lastTime=0;}
+  setPaused(value){this.paused=value;this.keys.clear();this.touchMove=null;this.lastTime=0;this.adaptive.resetWindow();}
   transition(next){
     if(!canTransition(this.state,next))return false;
     this.state=next;this.elapsed=0;this.keys.clear();this.hooks.onState?.(next);return true;
@@ -346,14 +349,12 @@ export class UniverseScene {
     this.look??=pose.look.clone();this.look.lerp(pose.look,smoothing);this.camera.lookAt(this.look);
     this.scene.updateMatrixWorld(true);
     this.renderer.render(this.scene,this.camera);
+    this.renderedFrames++;
     this.hooks.onFrame?.(this);
-    if(!this.paused&&this.state==='exploring'&&raw<.2){
+    if(!this.paused){
       this.frames.push(raw*1000);if(this.frames.length>300)this.frames.shift();
-      // Adjust only effects/resolution. Labels, destinations and mechanics remain available.
-      if(this.quality==='auto'&&this.frames.length===180){
-        const avg=this.frames.reduce((a,b)=>a+b,0)/this.frames.length;
-        if(avg>24&&this.pixelRatio!==1){this.pixelRatio=1;this.resize();}
-      }
+      // Keep observing throughout travel and exploration, including severe slowdowns.
+      if(this.quality==='auto'&&this.adaptive.observe(raw*1000))this.resize();
     }
     this.schedule();
   }
@@ -367,7 +368,8 @@ export class UniverseScene {
       frameSamples:frames.length,fps:avg?1000/avg:0,p95:frames[Math.floor(frames.length*.95)]||0,
       renderCalls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles,
       geometries:this.renderer.info.memory.geometries,textures:this.renderer.info.memory.textures,
-      pixelRatio:this.renderer.getPixelRatio(),webgl:true};
+      pixelRatio:this.renderer.getPixelRatio(),adaptiveLevel:this.adaptive.level,renderedFrames:this.renderedFrames,
+      drawingBuffer:{width:this.renderer.domElement.width,height:this.renderer.domElement.height},webgl:true};
   }
   dispose(){
     this.disposed=true;cancelAnimationFrame(this.raf);this.observer.disconnect();this.abort.abort();this.clearPath();

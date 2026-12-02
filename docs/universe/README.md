@@ -50,7 +50,7 @@ CMS relation endpoints must name existing published worlds. Each connection need
 
 ## Rendering and assets
 
-All game models are original procedural meshes. Repeated static mesh/material combinations use instancing; detailed worlds are disposed on departure. Distant worlds use simplified geometry. Low/automatic quality avoids realtime shadow maps; high quality enables them. Internal rendering resolution is capped and automatic quality may reduce it during slow frames. No physics engine or continuous AI service is required.
+All game models are original procedural meshes. Repeated static mesh/material combinations use instancing; detailed worlds are disposed on departure. Distant worlds use simplified geometry. Low/automatic quality avoids realtime shadow maps; high quality enables them. Internal rendering resolution is capped. Automatic quality continuously evaluates active frame windows and can lower the pixel ratio from 1.35 to 1, 0.85 and 0.75 after sustained slow frames, including slowdowns later in a visit. Two slow windows are required, and one isolated compilation/GC stall does not lower quality. Resolution does not bounce upward during the same visit. Light quality fixes the cap at 0.75; UI text stays at normal CSS resolution. No physics engine or continuous AI service is required.
 
 Three.js 0.187.0 is bundled locally from the npm package; version, SHA-256, build command and MIT license are in `universe/vendor/`. Updating the renderer should be a dedicated dependency change with fresh browser QA. Esbuild was used only to vendor the library, not at runtime.
 
@@ -67,3 +67,9 @@ A deployable optional Cloudflare Worker + D1 implementation is provided in `serv
 See `docs/ui/universe-reference-brief.md` and `docs/ui/universe-qa-report.md`. Reference art is approved direction; actual screenshots are captured from the running site. The static pipeline and interaction checks do not replace real-device performance acceptance.
 
 CI pins `playwright-core@1.62.1` and the self-contained `@sparticuz/chromium@158.0.0` QA browser, matching local 3D verification. These are test-only dependencies and are not shipped to visitors. The bundled SwiftShader libraries avoid a system Chrome/ANGLE startup failure on hosted runners.
+
+## Mobile performance profiling
+
+`node scripts/profile_universe_mobile.cjs` runs a sequential five-minute surface walk with six trusted CDP touch probes. It requires the same local Chromium/Playwright setup as interaction QA and records browser-frame cadence, per-minute results, long tasks, touch-event-to-observed-motion latency, heap samples, draw counts, context losses and runtime source hashes. Configuration uses `PROFILE_LABEL`, `PROFILE_WIDTH`, `PROFILE_HEIGHT`, `PROFILE_DPR`, `PROFILE_CPU`, `PROFILE_SECONDS`, `PROFILE_QUALITY`, `PROFILE_OUTPUT` and `PORTFOLIO_BROWSER`. Results default to ignored `artifacts/uiqa/universe-performance/`; checked-in evidence and the device selection rationale are in `docs/ui/universe-mobile-performance.md`.
+
+Run profiles sequentially without another browser or build sharing the host. CPU multipliers are relative to the executor, not calibrated phone classes. A mobile viewport with software WebGL cannot certify Android GPU behavior, thermal stability, battery consumption or Samsung Internet compatibility. Physical-phone acceptance remains separate.
