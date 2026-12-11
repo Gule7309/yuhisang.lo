@@ -1,0 +1,42 @@
+[
+  {
+    "language": "en",
+    "state": "orbit",
+    "violations": []
+  },
+  {
+    "language": "en",
+    "state": "surface",
+    "violations": []
+  },
+  {
+    "language": "en",
+    "state": "places-dialog",
+    "violations": []
+  },
+  {
+    "language": "en",
+    "state": "experiment-dialog",
+    "violations": []
+  },
+  {
+    "language": "zh",
+    "state": "orbit",
+    "violations": []
+  },
+  {
+    "language": "zh",
+    "state": "surface",
+    "violations": []
+  },
+  {
+    "language": "zh",
+    "state": "places-dialog",
+    "violations": []
+  },
+  {
+    "language": "zh",
+    "state": "experiment-dialog",
+    "violations": []
+  }
+]

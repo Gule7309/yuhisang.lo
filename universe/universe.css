@@ -3,9 +3,10 @@
 .project-preview{width:100%;max-height:290px;object-fit:contain;border-radius:8px;margin:10px 0}
 .joystick{position:fixed;z-index:4;left:25px;bottom:145px;width:82px;height:82px;border:1px solid #c1d5f155;border-radius:50%;background:#18355255;display:grid;place-items:center;touch-action:none}
 .joystick span{width:32px;height:32px;border:1px solid #d4e5ff88;border-radius:50%;background:#bfd9f433;pointer-events:none}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:radial-gradient(ellipse at 62% 43%,#294a72 0,#192f50 44%,#0c1b31 100%);color:var(--ink)}
+.cosmos-sky{position:fixed;inset:0;background-size:cover;background-position:center;pointer-events:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#030817;color:var(--ink)}
 [hidden]{display:none!important}button,a,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-underline-offset:4px}button{cursor:pointer;color:inherit;touch-action:manipulation}button:disabled{cursor:wait;opacity:.55}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e7c77d;outline-offset:4px}button{border:0}button svg{width:21px;height:21px}canvas{display:block;width:100%;height:100%;position:fixed;inset:0;touch-action:none;outline-offset:-5px!important}
-.atmosphere{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#0c1c3326,transparent 60%),linear-gradient(0deg,#0b1b3390,transparent 30%);z-index:1}
+.atmosphere{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#03081766,transparent 48%),linear-gradient(0deg,#03081780,transparent 25%);z-index:1}
 .universe-header{position:fixed;z-index:5;top:0;left:0;width:100%;padding:max(22px,env(safe-area-inset-top)) 42px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .wordmark{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:16px;font-weight:600;min-height:44px;letter-spacing:-.2px}.brand-mark{font:700 37px Georgia,serif;color:#d8e5f7;line-height:1}.wordmark small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:4px;font-weight:500}.universe-header nav{display:flex;align-items:center;gap:8px}
 .quiet{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:#10243e66;font-size:13px;backdrop-filter:blur(10px)}

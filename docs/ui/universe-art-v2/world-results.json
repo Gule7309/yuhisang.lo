@@ -1,0 +1,205 @@
+{
+  "results": [
+    {
+      "slug": "home",
+      "calls": 67,
+      "triangles": 40492,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "when2ask",
+      "calls": 67,
+      "triangles": 12538,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "authority-aware-agents",
+      "calls": 67,
+      "triangles": 17322,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "trading-radar",
+      "calls": 70,
+      "triangles": 22402,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "vr-dementia",
+      "calls": 66,
+      "triangles": 42586,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "pixelfit",
+      "calls": 72,
+      "triangles": 41908,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "tavi",
+      "calls": 69,
+      "triangles": 19940,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "gptl",
+      "calls": 67,
+      "triangles": 43744,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "idea-asking-before-acting",
+      "calls": 64,
+      "triangles": 16494,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    },
+    {
+      "slug": "idea-missing-hypothesis",
+      "calls": 64,
+      "triangles": 11556,
+      "stationWalk": "PASS",
+      "landmarkPicks": [
+        {
+          "expected": "station",
+          "actual": "station"
+        },
+        {
+          "expected": "experiment",
+          "actual": "experiment"
+        },
+        {
+          "expected": "tower",
+          "actual": "tower"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

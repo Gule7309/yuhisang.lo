@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-07T06:28:43.326Z",
+  "profile": {
+    "label": "art-v2-tavi-release",
+    "planet": "tavi",
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "cpu": 4,
+    "seconds": 60,
+    "quality": "auto"
+  },
+  "runtimeHashes": {
+    "scene.mjs": "63bbf43a3455b44bd8933b6907f40debeaf1c578790e4395869fa87b1af5d5a6",
+    "performance.mjs": "312dbf286a0bb35f7cf361989c5148531bd47480de689d22433e1c7ebb85a140",
+    "models.mjs": "97e843d3302f8822efa624521b6c65bfcd8c41654e59c8d808635d48a2831f0e",
+    "world-themes.mjs": "7801567366d1ac9c6d5fa50a6f62c181246d9faede583a043a0e30f10bc58929",
+    "cosmos.mjs": "d38e88cfaa674fe039729df0b9cd0f3389215c3b2d7de8af3d935cb12f915ae8"
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "dpr": 3,
+    "browser": "158.0.8127.0",
+    "node": "v24.22.3",
+    "hostCPUs": 9
+  },
+  "physicalPhoneAcceptance": "NOT_TESTED",
+  "limitations": [
+    "Headless Chromium with software WebGL, not an Android handset or Android emulator.",
+    "CPU multiplier is relative to this host; it does not emulate a specific phone GPU, battery or thermal throttling.",
+    "Input timing is trusted-touch delivery to observed scene motion, not end-to-end display latency."
+  ],
+  "summary": {
+    "frames": 2898,
+    "fps": 48.301932077283084,
+    "p50_ms": 16.69999999999891,
+    "p95_ms": 33.400000000001455,
+    "p99_ms": 50,
+    "over_50_ms": 14,
+    "over_100_ms": 0
+  },
+  "minutes": [
+    {
+      "minute": 1,
+      "frames": 2898,
+      "fps": 48.301932077283084,
+      "p50_ms": 16.69999999999891,
+      "p95_ms": 33.400000000001455,
+      "p99_ms": 50,
+      "over_50_ms": 14,
+      "over_100_ms": 0
+    }
+  ],
+  "inputs": {
+    "samples": [
+      {
+        "ms": 47.10000000009313,
+        "pointer": "touch"
+      },
+      {
+        "ms": 79.8000000002794,
+        "pointer": "touch"
+      },
+      {
+        "ms": 44.200000000186265,
+        "pointer": "touch"
+      },
+      {
+        "ms": 53.799999999813735,
+        "pointer": "touch"
+      },
+      {
+        "ms": 25.700000000186265,
+        "pointer": "touch"
+      },
+      {
+        "ms": 60.299999999813735,
+        "pointer": "touch"
+      }
+    ],
+    "p50_ms": 53.799999999813735,
+    "p95_ms": 79.8000000002794
+  },
+  "longtasks": {
+    "count": 3,
+    "totalMs": 233,
+    "maxMs": 85
+  },
+  "contextLosses": 0,
+  "elapsedMs": 60015.80000000028,
+  "errors": [],
+  "snapshots": [
+    {
+      "seconds": 0.008,
+      "pixelRatio": 1.35,
+      "fps_window": 20.84804655498743,
+      "calls": 70,
+      "triangles": 20072,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 0,
+      "renderedFrames": 134,
+      "adaptiveLevel": 0,
+      "drawingBuffer": {
+        "width": 526,
+        "height": 1139
+      },
+      "usedHeapBytes": 11722608
+    },
+    {
+      "seconds": 31.68,
+      "pixelRatio": 0.75,
+      "fps_window": 46.51379133913205,
+      "calls": 71,
+      "triangles": 20092,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 24.719399999946802,
+      "renderedFrames": 1560,
+      "adaptiveLevel": 3,
+      "drawingBuffer": {
+        "width": 292,
+        "height": 633
+      },
+      "usedHeapBytes": 10542184
+    },
+    {
+      "seconds": 60.009,
+      "pixelRatio": 0.75,
+      "fps_window": 47.24632659810697,
+      "calls": 71,
+      "triangles": 20092,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 26.969399999939615,
+      "renderedFrames": 3032,
+      "adaptiveLevel": 3,
+      "drawingBuffer": {
+        "width": 292,
+        "height": 633
+      },
+      "usedHeapBytes": 13194336
+    },
+    {
+      "seconds": 60.014,
+      "pixelRatio": 0.75,
+      "fps_window": 47.24632659810697,
+      "calls": 71,
+      "triangles": 20092,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 26.969399999939615,
+      "renderedFrames": 3032,
+      "adaptiveLevel": 3,
+      "drawingBuffer": {
+        "width": 292,
+        "height": 633
+      },
+      "usedHeapBytes": 13243432
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Idea Universe — Android coverage and performance
 
+**Art update 2026-12-07:** the measurements below precede the richer world models and cosmos. Current software profiles are reported in [art update QA](universe-art-v2-qa.md); do not apply these older FPS figures to the new art.
+
 Date: 2026-12-02. **Decision: NEEDS_PHYSICAL_DEVICE.** Software-rendered mobile profiles and regression checks are evidence about this implementation on this host. They do not certify a Pixel, Galaxy, Redmi, OPPO or vivo handset. The owner reports using a Pixel 10; no physical Android device is connected in this session. The universe remains in draft PR #37, not deployed to the public portfolio.
 
 ## Which Android devices deserve priority?

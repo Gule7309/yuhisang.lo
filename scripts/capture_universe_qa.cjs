@@ -51,7 +51,7 @@ async function main(){
    assert.ok(Math.abs(Math.hypot(...after)-1)<1e-8,'Actor remains on sphere');
    await shot(page,'exploration-'+viewport.width);
    const diagnostics=await page.evaluate(()=>window.universeDiagnostics);
-   assert.ok(diagnostics.renderCalls<180,'Bounded draw calls after instancing');
+   assert.ok(diagnostics.renderCalls<180,'Bounded draw calls after static batching');
    // Accessible list can lead the character to a real 3D place.
    await page.locator('#surface-action').click();
    await page.locator('[data-walk="experiment"]').click();

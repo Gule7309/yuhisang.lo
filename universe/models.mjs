@@ -1,5 +1,6 @@
 import * as T from './vendor/three.module.js';
-import {radial,seedRandom,angle} from './core.mjs';
+import {radial,seedRandom,angle,slerp} from './core.mjs';
+import {themeFor,signature,flora} from './world-themes.mjs';
 
 const UP=new T.Vector3(0,1,0);
 export const v3 = n => new T.Vector3(...n);
@@ -16,7 +17,10 @@ function mesh(parent,geometry,material,x=0,y=0,z=0) {
   const m=new T.Mesh(geometry,material);m.position.set(x,y,z);parent.add(m);m.castShadow=true;m.receiveShadow=true;return m;
 }
 function box(p,size,color,x=0,y=0,z=0) {
-  const m=mesh(p,geo('box',()=>new T.BoxGeometry(1,1,1)),mat(color),x,y,z);m.scale.set(...size);return m;
+  // Tiny slats, palm leaves and panels do not need the hero models' bevel mesh.
+  const thin=Math.min(...size)/Math.max(...size)<.18&&Math.max(...size)<1.25;
+  const geometry=thin?geo('thinbox',()=>new T.BoxGeometry(1,1,1)):geo('bevelbox',()=>{const g=new T.BoxGeometry(1,1,1,2,2,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const v=new T.Vector3().fromBufferAttribute(p,i),c=v.clone().clampScalar(-.42,.42);v.sub(c).normalize().multiplyScalar(.08).add(c);p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();return g;});
+  const m=mesh(p,geometry,mat(color),x,y,z);m.scale.set(...size);return m;
 }
 function cyl(p,top,bottom,height,color,x=0,y=0,z=0,sides=8) {
   return mesh(p,geo(['cyl',top,bottom,height,sides].join(),()=>new T.CylinderGeometry(top,bottom,height,sides)),mat(color),x,y,z);
@@ -33,8 +37,8 @@ let shadowTexture,shadowMaterial;
 function blob(parent,size=1) {
   if(!shadowTexture) {
     const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d');
-    const g=ctx.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(34,36,35,.35)');
-    g.addColorStop(.5,'rgba(34,36,35,.18)');g.addColorStop(1,'rgba(34,36,35,0)');
+    const g=ctx.createRadialGradient(32,32,2,32,32,32);g.addColorStop(0,'rgba(34,36,35,.50)');
+    g.addColorStop(.5,'rgba(34,36,35,.24)');g.addColorStop(1,'rgba(34,36,35,0)');
     ctx.fillStyle=g;ctx.fillRect(0,0,64,64);shadowTexture=new T.CanvasTexture(c);
     shadowMaterial=new T.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
     materials.set('__contactShadow',shadowMaterial);
@@ -118,7 +122,8 @@ export function robot() {
     box(p,[.1,.10,.16],palette.dark,x,.05,0);
     beam(p,[x*2,.33,0],[x*2.5,.2,.08],.035,palette.cream);
   }
-  beam(p,[0,.7,0],[0,.85,0],.012,palette.blue);ico(p,.035,palette.gold,0,.87,0);return p;
+  beam(p,[0,.7,0],[0,.85,0],.012,palette.blue);ico(p,.035,palette.gold,0,.87,0);
+  batchStatic(p,new Set());return p;
 }
 export function courtyard(accent=palette.blue,kind='research') {
   const p=new T.Group();blob(p,2.7);
@@ -156,6 +161,20 @@ export function ship() {
   const hatch=box(p,[.05,.39,.34],palette.dark,.64,.57,.05);
   const ramp=box(p,[.55,.06,.38],palette.cream,.86,.23,.05);ramp.rotation.z=-.42;ramp.visible=false;
   for(let i=0;i<3;i++)box(ramp,[.025,.01,.36],palette.blue,-.17+i*.15,.04,0);
+  // Panel seams, pressure collar, exhaust housings and navigation lights.
+  for(const x of [-.7,.7]){
+    for(let j=0;j<3;j++)box(p,[.30,.035,.045],palette.dark,x,.48,-.12+j*.13);
+    const collar=cyl(p,.20,.20,.08,palette.dark,x,.1,-.48,12);
+    for(let j=0;j<3;j++)box(p,[.045,.11,.07],palette.gold,x+(j-1)*.09,.44,-.78);
+    ico(p,.045,x<0?0xe99379:0x8cddd1,x*1.18,.50,.14,1);
+  }
+  beam(p,[-.25,.93,.52],[.25,.93,.52],.018,palette.cream);
+  beam(p,[0,.93,.13],[0,1.04,.48],.016,palette.cream);
+  box(p,[.27,.025,.38],palette.blue,0,1,-.12);
+  for(const x of [-.25,.25])box(p,[.09,.035,.25],palette.gold,x,.91,-.3);
+  box(p,[.025,.27,.3],palette.gold,.67,.57,.05);
+  const dynamic=new Set();for(const group of [legs,hatch,ramp,shadow,...wings])group.traverse(o=>dynamic.add(o));
+  batchStatic(p,dynamic);
   return {group:p,legs,hatch,ramp,jets:wings,shadow};
 }
 export function astronaut() {
@@ -173,6 +192,13 @@ export function astronaut() {
     const arm=new T.Group();arm.position.set(x*2.2,.5,0);p.add(arm);
     box(arm,[.095,.23,.11],palette.cream,0,-.10,0);ico(arm,.059,palette.blue,0,-.22,.01);arms.push(arm);
   }
+  cyl(p,.14,.14,.04,palette.dark,0,.57,0,12);
+  for(const x of [-.21,.21]){const ear=cyl(p,.075,.075,.06,palette.blue,x,.72,0,12);ear.rotation.z=Math.PI/2;}
+  for(const x of [-.07,.07]){cyl(p,.055,.055,.23,palette.cream,x,.42,-.23,8);box(p,[.04,.20,.015],palette.gold,x,.39,.11);}
+  box(p,[.15,.10,.03],palette.blue,0,.42,.12);
+  for(let i=0;i<3;i++)box(p,[.025,.02,.01],0x9ce1d8,-.045+i*.045,.44,.145);
+  const dynamic=new Set();for(const group of [shadow,...legs,...arms])group.traverse(o=>dynamic.add(o));
+  batchStatic(p,dynamic);
   return {group:p,legs,arms,shadow};
 }
 export const LANDMARKS=[
@@ -182,29 +208,38 @@ export const LANDMARKS=[
 ];
 export const PAD=radial(28,-32),SPAWN=radial(27,-17);
 
+const kit={box,cyl,ico,beam,mesh,geo,mat,blob};
 export function makeWorld(planet,scale=1,detail=true) {
   const root=new T.Group(),radius=5.0*scale,random=seedRandom(planet.seed);
-  const g=new T.IcosahedronGeometry(radius,detail?3:1);
+  const theme=themeFor(planet);
+  root.userData.theme=theme.name;
+  const g=new T.IcosahedronGeometry(radius,detail?6:3);
   const colors=[];
   const pos=g.getAttribute('position');
-  const sand=new T.Color(palette.sand),cream=new T.Color(0xe8d6b6),green=new T.Color(palette.grass);
+  const sand=new T.Color(theme.ground),cream=new T.Color(theme.ground).lerp(new T.Color(0xffffff),.13),green=new T.Color(theme.land);
   for(let i=0;i<pos.count;i+=3) {
     const n=new T.Vector3().fromBufferAttribute(pos,i).normalize();
-    const greenPatch=Math.sin(n.x*9+n.z*5)+Math.cos(n.y*8-n.x*3);
-    const color=greenPatch>.75?green.clone():sand.clone().lerp(cream,random()*.7);
-    color.multiplyScalar(.94+random()*.12);
+    const phase=(planet.seed%19)*.27;
+    const greenPatch=Math.sin(n.x*5+n.z*3+phase)+Math.cos(n.y*6-n.x*2)+.2*Math.sin(n.z*21);
+    const blend=T.MathUtils.smoothstep(greenPatch,.5,1.15);
+    const color=sand.clone().lerp(cream,random()*.35).lerp(green,blend);
+    color.multiplyScalar(.98+random()*.04);
     for(let k=0;k<3;k++)colors.push(color.r,color.g,color.b);
   }
   g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
   const body=mesh(root,g,new T.MeshStandardMaterial({vertexColors:true,roughness:1,flatShading:true}));
   body.userData.ground=true;body.castShadow=false;
+  if(theme.ring){
+    const rings=new T.Group();rings.rotation.set(.35,0,.28);root.add(rings);
+    for(let i=0;i<2;i++){const r=mesh(rings,geo('planetRing:'+radius+':'+i,()=>new T.RingGeometry(radius*1.25+i*.25,radius*1.25+.12+i*.25,72)),mat(theme.accent,{side:T.DoubleSide,transparent:true,opacity:.23,depthWrite:false}));r.rotation.x=Math.PI/2;r.castShadow=false;}
+  }
   if(!detail) {
-    const lab=laboratory(planet.accent,planet.kind);lab.scale.setScalar(.7);
+    const lab=signature(kit,theme);lab.scale.setScalar(1.05);
     attach(root,lab,LANDMARKS[0].normal,radius);
     const batches=batchStatic(root,new Set([body]));
     return {root,body,radius,landmarks:[],obstacles:[],disposable:[g,body.material,...batches]};
   }
-  const lab=laboratory(planet.accent,planet.kind),comm=tower(planet.accent),yard=courtyard(planet.accent,planet.kind);
+  const lab=signature(kit,theme),comm=tower(theme.accent),yard=courtyard(theme.accent,planet.kind);
   const structures=[lab,yard.group,comm];
   LANDMARKS.forEach((l,i)=>{
     const anchor=attach(root,structures[i],l.normal,radius,-.15);
@@ -220,29 +255,51 @@ export function makeWorld(planet,scale=1,detail=true) {
   // A seed creates a stable landscape. Keep the arrival zone and landmark approaches open.
   const free=n=>[...LANDMARKS.map(l=>({normal:l.normal,radius:l.radius+.18})),
     {normal:PAD,radius:.35},{normal:SPAWN,radius:.18}].every(o=>angle(n,o.normal)>o.radius);
-  const treeCount=planet.kind==='idea'?7+Math.min(8,planet.content_units||1)*2:28+Math.min(12,planet.content_units||1)*2;
+  const treeCount=theme.plant==='crystal'?42:66;
   for(let i=0;i<treeCount;i++) {
     const n=radial(Math.asin(random()*2-1)*180/Math.PI,random()*360);
     if(!free(n))continue;
-    const tree=new T.Group();const s=.6+random()*.7;
-    cyl(tree,.055,.09,.52,palette.trunk,0,.27,0,5);
-    const crown=ico(tree,.36,random()>.4?0xa8b55e:0xb9b860,0,.75,0);
-    crown.scale.set(1,1.2,1);ico(tree,.24,0x8d9b57,.19,.55,0);
-    tree.scale.setScalar(s);blob(tree,.8*s);
-    attach(root,tree,n,radius,random()*6);
-    obstacles.push({normal:n,radius:.045*s});
+    const size=.75+random()*.65,tree=flora(kit,theme,size);
+    blob(tree,1.1);attach(root,tree,n,radius,random()*6);
+    obstacles.push({normal:n,radius:.09*size});
+    // Small companion shrubs/pebbles make each grove an authored cluster.
+    const companion=flora(kit,theme,size*.38);companion.position.set(.42,0,.24);tree.add(companion);
+
   }
-  for(let i=0;i<46;i++) {
+  for(let i=0;i<28;i++) {
     const n=radial(Math.asin(random()*2-1)*180/Math.PI,random()*360);if(!free(n))continue;
-    const rock=ico(new T.Group(),.25,0xb3aca0);
+    const rock=ico(new T.Group(),.29,theme.rock);
     const s=.7+random()*.5;rock.scale.set(s,s*.7,s*1.3);attach(root,rock,n,radius-.04,random()*6);
     obstacles.push({normal:n,radius:.035});
   }
   for(let i=0;i<100;i++){
     const n=radial(Math.asin(random()*2-1)*180/Math.PI,random()*360);if(!free(n))continue;
     const tuft=new T.Group();
-    for(let j=0;j<3;j++){const leaf=mesh(tuft,geo('leaf',()=>new T.ConeGeometry(.045,.23,3)),mat(0x8b9c50),j*.045,.10,0);leaf.rotation.z=(j-1)*.3;}
+    for(let j=0;j<3;j++){const leaf=mesh(tuft,geo('leaf',()=>new T.ConeGeometry(.045,.23,3)),mat(theme.land),j*.045,.10,0);leaf.rotation.z=(j-1)*.3;}
     attach(root,tuft,n,radius,random()*6);
+  }
+  // A visible field station and geological cluster, outside every landing/entry zone.
+  for(const [lat,lon] of [[-6,-20],[-18,38],[10,-65]]){
+    const n=radial(lat,lon);if(!free(n))continue;
+    const prop=new T.Group();blob(prop,1.6);
+    if(['radar','gate','hangar'].includes(theme.form)){
+      for(const x of [-.35,.35]){
+        box(prop,[.13,.6,.13],theme.rock,x,.3,0);
+        const panel=box(prop,[.56,.07,.75],0x263b56,x,.64,0);panel.rotation.x=.35;
+        for(let j=0;j<3;j++)box(panel,[.49,.02,.018],theme.accent,0,.045,-.25+j*.25);
+      }
+      box(prop,[.4,.28,.3],theme.accent,0,.15,.65);
+    }else if(['scope','orrery'].includes(theme.form)){
+      for(let j=0;j<5;j++){const crystal=cyl(prop,0,.17,.5+j*.13,theme.flora,(j-2)*.17,.3+j*.05,Math.sin(j)*.2,5);crystal.rotation.z=(j-2)*.15;}
+    }else if(theme.form==='city'){
+      box(prop,[.9,.12,.7],theme.rock,0,.08,0);box(prop,[.6,.65,.45],palette.cream,0,.4,0);box(prop,[.75,.10,.6],theme.accent,0,.78,0);
+      box(prop,[.16,.32,.03],palette.dark,0,.35,.24);
+    }else{
+      for(let j=0;j<4;j++)box(prop,[.75,.055,.12],0x94765f,0,.4,-.23+j*.15);
+      for(const x of [-.28,.28])box(prop,[.07,.4,.5],theme.rock,x,.2,0);
+      const shrub=flora(kit,theme,.6);shrub.position.set(.6,0,-.2);prop.add(shrub);
+    }
+    attach(root,prop,n,radius);obstacles.push({normal:n,radius:.13});
   }
   // Additional content/relations develop the landscape without unbounded objects.
   for(let i=0;i<Math.min(3,Math.floor((planet.content_units||1)/4));i++){
@@ -257,25 +314,24 @@ export function makeWorld(planet,scale=1,detail=true) {
     beam(antenna,[0,0,0],[0,.65,0],.02,palette.cream);
     ico(antenna,.08,planet.accent,0,.7,0);attach(root,antenna,n,radius);
   }
-  // Broad, light-colored path along the actual curved surface.
-  const pathPoints=[];
-  for(let i=0;i<20;i++){
-    const a=v3(SPAWN).lerp(v3(LANDMARKS[0].entry),i/19).normalize();
-    pathPoints.push(a.multiplyScalar(radius+.025));
+  // Separated paving stones follow the real surface; their tiny height is decorative.
+  for(const end of [LANDMARKS[0].entry,LANDMARKS[1].entry])for(let i=1;i<13;i++){
+    const n=slerp(SPAWN,end,i/13),tile=new T.Group();
+    box(tile,[.20,.035,.14],i%3===0?theme.accent:0xc8c4b8,0,.025,0);
+    attach(root,tile,n,radius);
   }
-  const curve=new T.CatmullRomCurve3(pathPoints);
-  const path=mesh(root,new T.TubeGeometry(curve,24,.055,4,false),mat(0xb4bfcc));path.castShadow=false;
+  const path=new T.Group();root.add(path);
   const dynamic=new Set([body,path]);yard.group.traverse(o=>dynamic.add(o));
   const batches=batchStatic(root,dynamic);
   return {root,body,radius,landmarks:LANDMARKS,obstacles,lab,yard,pad,
-    disposable:[g,body.material,path.geometry,...batches]};
+    disposable:[g,body.material,...batches]};
 }
 function batchStatic(root,exclude){
   root.updateMatrixWorld(true);
   const groups=new Map(),inverse=root.matrixWorld.clone().invert();
   root.traverse(o=>{
     if(!o.isMesh||exclude.has(o)||!geometriesHas(o.geometry))return;
-    const key=o.geometry.uuid+':'+o.material.uuid;
+    const key=o.material.uuid;
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push({object:o,matrix:inverse.clone().multiply(o.matrixWorld)});
   });
@@ -283,13 +339,30 @@ function batchStatic(root,exclude){
   for(const items of groups.values()){
     if(items.length<2)continue;
     const first=items[0].object;
-    const batch=new T.InstancedMesh(first.geometry,first.material,items.length);
-    batch.userData.instanceLandmarks=[];batch.castShadow=items.some(i=>i.object.castShadow);batch.receiveShadow=true;
-    items.forEach(({object,matrix},i)=>{
-      batch.setMatrixAt(i,matrix);batch.userData.instanceLandmarks[i]=object.userData.landmark||null;object.removeFromParent();
-    });
-    batch.computeBoundingSphere();root.add(batch);batches.push(batch);
+    // Bake fixed miniature parts into one mesh per material, across geometry types.
+    // This preserves their shape while avoiding dozens of tiny GPU submissions.
+    const positions=[],normals=[],uvs=[],indices=[],faces=[];
+    for(const {object,matrix} of items){
+      const g=object.geometry.clone().applyMatrix4(matrix),offset=positions.length/3;
+      positions.push(...g.attributes.position.array);normals.push(...g.attributes.normal.array);
+      if(g.attributes.uv)uvs.push(...g.attributes.uv.array);
+      else for(let i=0;i<g.attributes.position.count;i++)uvs.push(0,0);
+      const count=g.index?g.index.count:g.attributes.position.count;
+      for(let i=0;i<count;i++)indices.push(offset+(g.index?g.index.getX(i):i));
+      for(let i=0;i<count/3;i++)faces.push(object.userData.landmark||null);
+      g.dispose();object.removeFromParent();
+    }
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+    g.setAttribute('normal',new T.Float32BufferAttribute(normals,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeBoundingSphere();
+    const batch=new T.Mesh(g,first.material);batch.userData.landmarkFaces=faces;
+    batch.castShadow=items.some(i=>i.object.castShadow);batch.receiveShadow=true;
+    root.add(batch);batches.push(batch);
   }
+  // Batching leaves empty transform groups behind. Remove those and freeze local
+  // transforms of fixed scenery; parent/world rotations still propagate normally.
+  const empty=[];root.traverse(o=>{if(o!==root&&o.isGroup&&!exclude.has(o))empty.push(o);});
+  for(const o of empty.reverse())if(!o.children.length)o.removeFromParent();
+  root.traverse(o=>{if(o!==root&&!exclude.has(o)){o.updateMatrix();o.matrixAutoUpdate=false;}});
   return batches;
 }
 export function releaseWorld(world) {

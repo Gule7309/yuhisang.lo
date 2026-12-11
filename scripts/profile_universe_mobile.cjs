@@ -4,9 +4,9 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {chromium}=require('playwright-core');
 const {server}=require('./capture_universe_qa.cjs');
 const {createHash}=require('node:crypto');
-const runtimeHashes=Object.fromEntries(['scene.mjs','performance.mjs'].filter(name=>fs.existsSync(path.join(__dirname,'../universe',name)))
+const runtimeHashes=Object.fromEntries(['scene.mjs','performance.mjs','models.mjs','world-themes.mjs','cosmos.mjs'].filter(name=>fs.existsSync(path.join(__dirname,'../universe',name)))
  .map(name=>[name,createHash('sha256').update(fs.readFileSync(path.join(__dirname,'../universe',name))).digest('hex')]));
-const profile={label:process.env.PROFILE_LABEL||'mobile-software',
+const profile={label:process.env.PROFILE_LABEL||'mobile-software',planet:process.env.PROFILE_PLANET||'authority-aware-agents',
  width:Number(process.env.PROFILE_WIDTH||390),height:Number(process.env.PROFILE_HEIGHT||844),
  dpr:Number(process.env.PROFILE_DPR||3),cpu:Number(process.env.PROFILE_CPU||1),
  seconds:Number(process.env.PROFILE_SECONDS||300),quality:process.env.PROFILE_QUALITY||'auto'};
@@ -53,7 +53,7 @@ async function main(){
    };requestAnimationFrame(frame);
    p.begin=()=>{p.start=performance.now();p.active=true;last=0;};
   });
-  await page.goto(base+'/universe/?qa=1#planet=authority-aware-agents&lang=zh');
+  await page.goto(base+'/universe/?qa=1#planet='+encodeURIComponent(profile.planet)+'&lang=zh');
   await page.waitForFunction(()=>window.universeDiagnostics?.state==='docked',null,{timeout:60000});
   await page.locator('#surface-action').click();
   await page.waitForFunction(()=>window.universeDiagnostics?.state==='exploring',null,{timeout:30000});

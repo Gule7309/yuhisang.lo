@@ -1,0 +1,8 @@
+{
+  "universe/scene.mjs": "63bbf43a3455b44bd8933b6907f40debeaf1c578790e4395869fa87b1af5d5a6",
+  "universe/models.mjs": "97e843d3302f8822efa624521b6c65bfcd8c41654e59c8d808635d48a2831f0e",
+  "universe/cosmos.mjs": "d38e88cfaa674fe039729df0b9cd0f3389215c3b2d7de8af3d935cb12f915ae8",
+  "universe/world-themes.mjs": "7801567366d1ac9c6d5fa50a6f62c181246d9faede583a043a0e30f10bc58929",
+  "universe/universe.css": "7558168c3e17648cf03364084ffb00add6a122803ef78155baeac2299e46e242",
+  "universe/performance.mjs": "312dbf286a0bb35f7cf361989c5148531bd47480de689d22433e1c7ebb85a140"
+}

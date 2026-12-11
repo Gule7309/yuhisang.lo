@@ -1,5 +1,7 @@
 # Idea Universe — implementation QA
 
+**Latest art/runtime evidence: [2026-12-07 update](universe-art-v2-qa.md).** Screenshots and draw counts below are the original November implementation and are retained as historical evidence.
+
 Date: 2026-11-30. Base: `df05805d293c61209972900c65e588a9062e1936`.
 
 **Decision: NEEDS_REVIEW.** The implemented browser journey, static content integration, unit tests and automated accessibility checks pass. Physical-phone performance, the undeployed optional visits service and final owner art review remain unverified. This change is prepared on a feature branch; production has not been deployed.

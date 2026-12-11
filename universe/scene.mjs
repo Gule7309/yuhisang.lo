@@ -2,6 +2,7 @@ import * as T from './vendor/three.module.js';
 import {clamp,radial,angle,slerp,navigationGraph,findPath,walkable,growth,seedRandom,canTransition} from './core.mjs';
 import {v3,makeWorld,releaseWorld,ship,astronaut,attach,PAD,SPAWN,LANDMARKS} from './models.mjs';
 import {AdaptiveResolution} from './performance.mjs';
+import {makeCosmos} from './cosmos.mjs';
 
 const UP=new T.Vector3(0,1,0),ease=x=>x*x*(3-2*x);
 export class UniverseScene {
@@ -11,14 +12,14 @@ export class UniverseScene {
     this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(38,1,.1,250);
     this.renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
     this.renderer.outputColorSpace=T.SRGBColorSpace;
-    this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.24;
+    this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.05;
     this.renderer.shadowMap.enabled=false;
-    this.scene.add(new T.HemisphereLight(0xdce8ff,0x967e60,2.5));
-    this.sun=new T.DirectionalLight(0xffe4b9,3.6);this.sun.position.set(-8,18,14);
+    this.scene.add(new T.HemisphereLight(0xb6ccec,0x3c3147,1.65));
+    this.sun=new T.DirectionalLight(0xffdab1,3.1);this.sun.position.set(-8,18,14);
     this.sun.castShadow=true;this.sun.shadow.mapSize.set(1024,1024);
     Object.assign(this.sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:55});
     this.sun.shadow.bias=-.001;this.sun.shadow.normalBias=.02;this.scene.add(this.sun);
-    const fill=new T.DirectionalLight(0x8abaff,1.15);fill.position.set(12,3,-8);this.scene.add(fill);
+    const fill=new T.DirectionalLight(0x8abaff,.8);fill.position.set(12,3,-8);this.scene.add(fill);
     this.orbit=new T.Group();this.scene.add(this.orbit);
     this.world=null;this.orbits=[];this.selected=data.planets[0];
     this.ship=ship();this.scene.add(this.ship.group);this.ship.group.position.set(-3.3,-3.6,12);
@@ -55,17 +56,7 @@ export class UniverseScene {
     },{signal});
     this.schedule();
   }
-  drawStars(){
-    const r=seedRandom(93),positions=[],colors=[];
-    for(let i=0;i<310;i++){
-      const p=v3(radial(Math.asin(r()*2-1)*180/Math.PI,r()*360)).multiplyScalar(65);
-      positions.push(...p.toArray());const c=.45+r()*.4;colors.push(c,c+.04,1);
-    }
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
-    g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
-    this.stars=new T.Points(g,new T.PointsMaterial({size:.09,vertexColors:true,transparent:true,opacity:.8,depthWrite:false}));
-    this.scene.add(this.stars);
-  }
+  drawStars(){this.cosmos=makeCosmos(this.scene,this.canvas);}
   buildOrbit(){
     this.orbits=this.data.planets.map(p=>{
       const w=makeWorld(p,1,false);w.root.userData.planet=p.slug;this.orbit.add(w.root);return {...w,planet:p};
@@ -219,7 +210,7 @@ export class UniverseScene {
     const hits=this.raycaster.intersectObject(this.world.root,true);
     for(const hit of hits){
       const o=hit.object;
-      const id=o.userData.landmark||(o.userData.instanceLandmarks&&o.userData.instanceLandmarks[hit.instanceId]);
+      const id=o.userData.landmark||o.userData.landmarkFaces?.[hit.faceIndex];
       if(id){this.visit(id);return;}
       if(o.userData.ground){const n=this.world.root.worldToLocal(hit.point.clone()).normalize();this.walkTo(n.toArray());return;}
     }
@@ -284,7 +275,8 @@ export class UniverseScene {
   }
   projected(n,height=0){
     if(!this.world)return null;
-    this.world.root.updateMatrixWorld(true);
+    // Labels use the planet transform only, not every tree/building below it.
+    this.world.root.updateWorldMatrix(true,false);
     const p=v3(n).multiplyScalar(this.world.radius+height).applyMatrix4(this.world.root.matrixWorld);
     const normal=v3(n).applyQuaternion(this.world.root.quaternion);
     if(normal.dot(this.camera.position.clone().sub(p).normalize())<.08)return null;
@@ -347,7 +339,7 @@ export class UniverseScene {
     const pose=this.cameraPose();const smoothing=this.lastPose?Math.min(1,dt*5):1;
     this.camera.position.lerp(pose.goal,smoothing);this.lastPose=true;
     this.look??=pose.look.clone();this.look.lerp(pose.look,smoothing);this.camera.lookAt(this.look);
-    this.scene.updateMatrixWorld(true);
+    // WebGLRenderer performs the scene matrix update once before drawing.
     this.renderer.render(this.scene,this.camera);
     this.renderedFrames++;
     this.hooks.onFrame?.(this);
@@ -375,6 +367,6 @@ export class UniverseScene {
     this.disposed=true;cancelAnimationFrame(this.raf);this.observer.disconnect();this.abort.abort();this.clearPath();
     if(this.world)releaseWorld(this.world);
     for(const w of this.orbits)releaseWorld(w);
-    this.renderer.dispose();
+    this.cosmos.dispose();this.renderer.dispose();
   }
 }
