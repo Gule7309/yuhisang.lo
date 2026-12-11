@@ -39,13 +39,15 @@ CMS relation endpoints must name existing published worlds. Each connection need
 
 ## Interaction
 
-- Select a destination, then travel. The ship approaches and lands automatically.
-- Disembark, tap clear ground or use WASD/arrow keys. Camera follows a parallel-transported spherical frame without pole flips.
+- Selecting a destination rotates the miniature worlds smoothly into place; repeated selections retarget the current motion. Travel shows the same ship cruising, approaching and landing, then automatically stepping outside.
+- Tap clear ground or use WASD/arrow keys. Camera follows a parallel-transported spherical frame without pole flips.
 - Use landmarks or the Places list. Walk to the location, or read immediately.
 - Authority-Aware Agents has a permission-boundary illustration; When2Ask has a missing-candidate illustration. Both are scripted, explicitly labeled illustrations, with no LLM calls or invented findings.
 - Board and lift off, or use a curated connection for an assisted round trip. Skip buttons and reduced-motion transitions reach the same safe states.
 - Optional touch movement pad is available in settings. Tap-to-walk remains available.
-- `#planet=authority-aware-agents&lang=zh` is a direct arrival link. `#lang=zh` opens the universe overview.
+- `#planet=authority-aware-agents&lang=zh` selects that world; a saved position there resumes immediately, otherwise the ship arrives. Without an explicit planet, entry resumes the last stable exploration or overview selection.
+- Local storage key `gule-universe-journey-v1` retains validated per-world spherical positions, orientation and heading on the current browser/device. Updates are throttled and saved on leaving/hiding the page. Storage denial falls back to ordinary exploration; no server or account synchronization is involved.
+- Portfolio content links ask whether to visit Gule's personal website. Cancel/Escape preserves the reading panel and focus. Confirm saves the checkpoint before navigation. Code/demo links keep their existing behavior.
 - WebGL or engine load errors expose normal reading links. Dialogs have keyboard close/focus recovery.
 
 ## Rendering and assets

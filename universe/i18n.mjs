@@ -1,5 +1,6 @@
 export const strings={
 en:{
+ leaveTitle:'Read more on Gule’s website?',leaveCopy:'Would you like to visit Gule’s personal website for the full content?',leaveConfirm:'View full content',leaveCancel:'Keep exploring',cruiseHint:'Flying toward your next little world…',
  mode:'IDEA UNIVERSE',worlds:'Worlds',eyebrow:'RESEARCH, WITH ROOM TO WANDER',
  heading:'A universe of<br>little questions.',intro:"Research, things I've built, and the ideas in between.<br>Choose a world. Stay curious.",
  universe:'Universe',travel:'Travel to planet',read:'Read directly',home:'Home',research:'Research',projects:'Projects',ideas:'Ideas',
@@ -36,6 +37,7 @@ en:{
  tours:'Explore a connection',recovery:'The scene paused unexpectedly. Your research is still available below.'
 },
 zh:{
+ leaveTitle:'前往完整內容？',leaveCopy:'是否跳轉到 Gule 的個人網站，查看更完整的內容？',leaveConfirm:'前往完整內容',leaveCancel:'繼續探索',cruiseHint:'飛船正在飛往下一顆小星球…',
  mode:'思想宇宙',worlds:'星球',eyebrow:'給研究，也給好奇心一點空間',
  heading:'一個宇宙，<br>一些未完的問題。',intro:'研究、做過的作品，以及它們之間的想法。<br>選一顆星球，慢慢探索。',
  universe:'宇宙',travel:'前往星球',read:'直接閱讀',home:'母星',research:'研究',projects:'專案',ideas:'構想',

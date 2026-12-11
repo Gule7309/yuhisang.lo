@@ -36,10 +36,9 @@ async function main(){
    page.on('pageerror',error=>errors.push(error.message));
    await page.goto(BASE+'/universe/?qa=1#planet=authority-aware-agents&lang='+(mobile?'zh':'en'));
    await page.waitForFunction(()=>document.body.dataset.ready==='true');
-   await assertState(page,'docked');await page.waitForTimeout(350);
-   await shot(page,'docked-'+viewport.width);
+   await assertState(page,'exploring');await page.waitForTimeout(350);
+   await shot(page,'auto-disembarked-'+viewport.width);
    assert.match(await page.locator('#surface-name').textContent(),/Authority/);
-   await page.locator('#surface-action').click();await assertState(page,'exploring');
    assert.equal((await page.evaluate(()=>window.universeDiagnostics)).actorVisible,true);
    await page.locator('#universe-canvas').focus();
    const before=await page.evaluate(()=>window.universeDiagnostics.normal);
@@ -71,8 +70,7 @@ async function main(){
    // Direct read is also available without walking or solving a puzzle.
    await page.locator('#surface-action').click();await page.locator('[data-read="tower"]').click();
    await page.locator('[data-go="when2ask"]').click();
-   await page.waitForFunction(()=>window.universeDiagnostics?.planet==='when2ask'&&window.universeDiagnostics.state==='docked',{timeout:15000});
-   await page.locator('#surface-action').click();await assertState(page,'exploring');
+   await page.waitForFunction(()=>window.universeDiagnostics?.planet==='when2ask'&&window.universeDiagnostics.state==='exploring',{timeout:15000});
    await page.locator('#surface-action').click();await page.locator('[data-read="experiment"]').click();
    await page.locator('#experiment-toggle').check();await page.locator('#confirm-experiment').click();
    await page.waitForFunction(()=>window.universeDiagnostics?.missingCandidateVisible===true,null,{timeout:10000});
@@ -85,11 +83,11 @@ async function main(){
    // All published categories, including ideas and home, are real destinations.
    await page.locator('#worlds-button').click();await page.locator('[data-filter="project"]').click();
    await page.locator('[data-select="pixelfit"]').click();await page.locator('#travel-button').click();
-   await assertState(page,'docked');await page.locator('#surface-read').click();
+   await assertState(page,'exploring');await page.locator('#surface-read').click();
    assert.match(await page.locator('#panel-title').textContent(),/PixelFit/);
    assert.equal(await page.locator('.project-preview').count(),1);
    await page.locator('#close-panel').click();
-   await page.locator('#universe-back').click();
+   await page.locator('#universe-back').click();await assertState(page,'orbit');
    await page.locator('#worlds-button').click();await page.locator('#world-search').fill('unlikely-no-results');
    assert.equal(await page.locator('#world-results .world-item').count(),0);
    await page.locator('#world-search').fill('');await page.locator('[data-filter="idea"]').click();
@@ -98,7 +96,7 @@ async function main(){
    // Repeated travel releases detailed world resources.
    const memories=[];
    for(let i=0;i<5;i++){
-     await page.locator('#travel-button').click();await assertState(page,'docked');
+     await page.locator('#travel-button').click();await assertState(page,'exploring');
      memories.push((await page.evaluate(()=>window.universeDiagnostics)).geometries);
      await page.locator('#universe-back').click();await assertState(page,'orbit');
    }
@@ -119,7 +117,6 @@ async function main(){
   await animated.goto(BASE+'/universe/?qa=1#planet=authority-aware-agents');
   await animated.waitForFunction(()=>window.universeDiagnostics?.state==='approaching');
   await animated.waitForTimeout(1200);await shot(animated,'approach-animated');
-  await animated.locator('#surface-action').click();await assertState(animated,'docked');
   await animated.locator('#surface-action').click();await assertState(animated,'exploring');
   await animated.locator('#settings-button').click();await animated.locator('#joystick-toggle').check();
   await animated.locator('#quality-select').selectOption('low');await animated.locator('#close-panel').click();

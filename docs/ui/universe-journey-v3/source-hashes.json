@@ -1,0 +1,9 @@
+{
+  "universe/app.mjs": "baf9dc054fee0dc9124c3daa85aa45ff57dc389709dc21c47258925f919ed39a",
+  "universe/core.mjs": "65f271bd7bffd9aad285d933c7c25ec9ea081add779991195e17579549c2f47f",
+  "universe/scene.mjs": "4f3c13989531f1625b42995628be8e4d109564c3d8b76e36ea7643c4cb991052",
+  "universe/journey.mjs": "d6bd3a58b38f9b5372fff8b9b8171ff5d9a2529e97d6d55ff2258522ea13ee93",
+  "universe/i18n.mjs": "43c9dab90475a4a96e556e9460ffaae89617e050fefddec8876690ad5de49289",
+  "universe/index.html": "019a3a02873fddbf81c1e05b94998571758c6c3533156ebaea483a561bcbd4de",
+  "universe/universe.css": "073c94541a8ff17687a998b52505b10bcb035297d4038c1bec9a5f411c3b0e59"
+}
