@@ -199,6 +199,10 @@ jobs:
           node --input-type=module -e "import chromium from '/tmp/universe-browser/node_modules/@sparticuz/chromium/build/index.js'; console.log(await chromium.executablePath());" > /tmp/universe-browser-path.txt
           UNIVERSE_BROWSER=$(cat /tmp/universe-browser-path.txt)
           NODE_PATH=/tmp/universe-browser/node_modules PORTFOLIO_BROWSER="$UNIVERSE_BROWSER" node scripts/capture_universe_qa.cjs
+      - name: Verify continuous flight, automatic disembark and saved exploration
+        run: |
+          UNIVERSE_BROWSER=$(cat /tmp/universe-browser-path.txt)
+          NODE_PATH=/tmp/universe-browser/node_modules PORTFOLIO_BROWSER="$UNIVERSE_BROWSER" node scripts/check_universe_journey.cjs
       - name: Record mobile software rendering diagnostic (not a handset benchmark)
         run: |
           UNIVERSE_BROWSER=$(cat /tmp/universe-browser-path.txt)
@@ -210,6 +214,7 @@ jobs:
           name: idea-universe-qa
           path: |
             artifacts/uiqa/universe/
+            artifacts/uiqa/universe-journey/
             artifacts/uiqa/universe-performance/
           if-no-files-found: warn
           retention-days: 7

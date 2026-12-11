@@ -82,6 +82,14 @@
     <div class="panel-head"><p id="panel-eyebrow" class="eyebrow"></p><button id="close-panel" class="quiet icon-button" type="button" aria-label="Close">×</button></div>
     <h2 id="panel-title"></h2><div id="panel-content"></div>
   </dialog>
+  <dialog id="leave-dialog" aria-labelledby="leave-title" aria-describedby="leave-copy">
+    <h2 id="leave-title" data-t="leaveTitle">Read more on Gule’s website?</h2>
+    <p id="leave-copy" data-t="leaveCopy">Would you like to visit Gule’s personal website for the full content?</p>
+    <div class="panel-actions">
+      <button id="leave-cancel" class="quiet" type="button" data-t="leaveCancel">Keep exploring</button>
+      <a id="leave-confirm" class="primary" href="../" data-t="leaveConfirm">View full content</a>
+    </div>
+  </dialog>
   <noscript><section class="no-script"><h1>Explore Gule Luo's ideas</h1><p>The interactive universe uses JavaScript. Every research note and project is also available as a regular page.</p><a href="../research/">Research</a> · <a href="../projects/">Projects</a> · <a href="../notes/">Working notes</a></section></noscript>
   <script type="module" src="app.mjs"></script>
 </body>

@@ -54,8 +54,6 @@ async function main(){
    p.begin=()=>{p.start=performance.now();p.active=true;last=0;};
   });
   await page.goto(base+'/universe/?qa=1#planet='+encodeURIComponent(profile.planet)+'&lang=zh');
-  await page.waitForFunction(()=>window.universeDiagnostics?.state==='docked',null,{timeout:60000});
-  await page.locator('#surface-action').click();
   await page.waitForFunction(()=>window.universeDiagnostics?.state==='exploring',null,{timeout:30000});
   await page.locator('#settings-button').click();
   await page.locator('#quality-select').selectOption(profile.quality);

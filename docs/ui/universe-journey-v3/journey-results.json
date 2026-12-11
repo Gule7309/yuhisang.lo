@@ -1,0 +1,42 @@
+{
+  "result": "PASS",
+  "environment": "Chromium / SwiftShader, desktop and touch viewports; not handset performance",
+  "cases": [
+    {
+      "width": 1440,
+      "result": "PASS",
+      "arrival": [
+        "orbit",
+        "cruising",
+        "approaching",
+        "disembarking",
+        "exploring"
+      ],
+      "checkpoint": [
+        0.08912959541325247,
+        0.6819983600624985,
+        0.7259023020307435
+      ],
+      "confirmation": "cancel / Escape / confirm / history return PASS"
+    },
+    {
+      "width": 390,
+      "result": "PASS",
+      "arrival": [
+        "orbit",
+        "cruising",
+        "approaching",
+        "disembarking",
+        "exploring"
+      ],
+      "checkpoint": [
+        0.08860249798058425,
+        0.6817461276814639,
+        0.726203700584712
+      ],
+      "confirmation": "cancel / Escape / confirm / history return PASS"
+    }
+  ],
+  "blockedStorage": "PASS",
+  "errors": []
+}

@@ -1,0 +1,208 @@
+{
+  "result": "PASS",
+  "environment": "Headless Chromium / software WebGL; mobile viewport emulation, not physical phone performance",
+  "cases": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.23751905212206798,
+          0.4644128347776655,
+          0.8531737330537125
+        ],
+        "radius": 5.700000000000001,
+        "orbitAnimating": false,
+        "orbitPositions": [
+          {
+            "slug": "when2ask",
+            "position": [
+              -3.8,
+              2.8,
+              -4.5
+            ],
+            "scale": 0.2
+          },
+          {
+            "slug": "authority-aware-agents",
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "scale": 0.55
+          },
+          {
+            "slug": "tavi",
+            "position": [
+              4.2,
+              3.2,
+              -3
+            ],
+            "scale": 0.218
+          }
+        ],
+        "shipPosition": [
+          -1.9308234375320357,
+          4.490345197999043,
+          2.932357559351165
+        ],
+        "shipScreen": [
+          0.006507895122496791,
+          0.3694719879290626,
+          0.9902245567842215
+        ],
+        "shipVisible": true,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.20538588071481031,
+          0.03660620169051788,
+          -0.0634716608205403,
+          0.975934410846076
+        ],
+        "walkingDistance": 0.14399999999997004,
+        "frameSamples": 114,
+        "fps": 15.652897456587239,
+        "p95": 149.99999999999955,
+        "renderCalls": 69,
+        "triangles": 17474,
+        "geometries": 63,
+        "textures": 2,
+        "pixelRatio": 1,
+        "adaptiveLevel": 1,
+        "renderedFrames": 114,
+        "drawingBuffer": {
+          "width": 1440,
+          "height": 1000
+        },
+        "webgl": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.24137981908275358,
+          0.46268671832762875,
+          0.8530280086977139
+        ],
+        "radius": 5.700000000000001,
+        "orbitAnimating": false,
+        "orbitPositions": [
+          {
+            "slug": "when2ask",
+            "position": [
+              -3.8,
+              2.8,
+              -4.5
+            ],
+            "scale": 0.2
+          },
+          {
+            "slug": "authority-aware-agents",
+            "position": [
+              0,
+              -0.9,
+              0
+            ],
+            "scale": 0.55
+          },
+          {
+            "slug": "tavi",
+            "position": [
+              4.2,
+              3.2,
+              -3
+            ],
+            "scale": 0.218
+          }
+        ],
+        "shipPosition": [
+          -1.9091312308168877,
+          4.500318567380161,
+          2.9312711808382694
+        ],
+        "shipScreen": [
+          -0.4340912234809541,
+          0.20794476464802591,
+          0.9958990372726986
+        ],
+        "shipVisible": true,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.20600570354891473,
+          0.038048684472397405,
+          -0.06486260629887597,
+          0.9756571067846295
+        ],
+        "walkingDistance": 0.1198799999991855,
+        "frameSamples": 134,
+        "fps": 51.21163936101123,
+        "p95": 33.30000000000018,
+        "renderCalls": 69,
+        "triangles": 17474,
+        "geometries": 63,
+        "textures": 2,
+        "pixelRatio": 1,
+        "adaptiveLevel": 0,
+        "renderedFrames": 134,
+        "drawingBuffer": {
+          "width": 390,
+          "height": 844
+        },
+        "webgl": true
+      }
+    }
+  ],
+  "screenshots": [
+    "auto-disembarked-1440.png",
+    "exploration-1440.png",
+    "experiment-1440.png",
+    "orbit-1440.png",
+    "auto-disembarked-390.png",
+    "exploration-390.png",
+    "experiment-390.png",
+    "orbit-390.png",
+    "orbit-320.png",
+    "approach-animated.png",
+    "joystick.png",
+    "fallback.png",
+    "homepage-entry.png"
+  ],
+  "errors": []
+}

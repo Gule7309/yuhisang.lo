@@ -20,11 +20,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    };
    await audit('orbit');
    await page.locator('#worlds-button').click();await page.locator('[data-select="authority-aware-agents"]').click();
-   await page.locator('#travel-button').click();await page.waitForFunction(()=>window.universeDiagnostics?.state==='docked');
-   await page.locator('#surface-action').click();await page.waitForFunction(()=>window.universeDiagnostics?.state==='exploring');
+   await page.locator('#travel-button').click();await page.waitForFunction(()=>window.universeDiagnostics?.state==='exploring');
    await audit('surface');
    await page.locator('#surface-action').click();await audit('places-dialog');
    await page.locator('[data-read="experiment"]').click();await audit('experiment-dialog');
+   await page.getByRole('link',{name:language==='zh'?/閱讀完整內容/:/Read the full page/}).click();await audit('leave-confirmation');
    await context.close();
   }
   const output=path.join(__dirname,'../artifacts/uiqa/universe/accessibility.json');

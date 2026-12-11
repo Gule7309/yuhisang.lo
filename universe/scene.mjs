@@ -22,7 +22,7 @@ export class UniverseScene {
     const fill=new T.DirectionalLight(0x8abaff,.8);fill.position.set(12,3,-8);this.scene.add(fill);
     this.orbit=new T.Group();this.scene.add(this.orbit);
     this.world=null;this.orbits=[];this.selected=data.planets[0];
-    this.ship=ship();this.scene.add(this.ship.group);this.ship.group.position.set(-3.3,-3.6,12);
+    this.ship=ship();this.scene.add(this.ship.group);this.ship.group.position.set(-3.3,-2.2,7);
     this.actor=astronaut();this.actor.group.visible=false;
     this.raycaster=new T.Raycaster();this.pointer=new T.Vector2();
     this.path=[];this.pendingLandmark=null;this.keys=new Set();this.frames=[];
@@ -63,19 +63,30 @@ export class UniverseScene {
     });
     this.layoutOrbit();
   }
-  layoutOrbit(){
-    const main=this.orbits.find(w=>w.planet.slug===this.selected.slug);let index=0;
+  layoutOrbit(animate=false){
+    const main=this.orbits.find(w=>w.planet.slug===this.selected.slug);
     const related=this.data.relations.filter(e=>e.from===this.selected.slug||e.to===this.selected.slug)
       .map(e=>e.from===this.selected.slug?e.to:e.from);
     const peers=[...new Set([...related,...this.data.planets.map(p=>p.slug)])].filter(id=>id!==this.selected.slug).slice(0,2);
-    const slots=[[-3.8,2.8,-4.5],[4.2,3.2,-3]];
+    const slots=[[-3.8,2.8,-4.5],[4.2,3.2,-3]],items=[];
     for(const w of this.orbits){
-      w.root.visible=w===main||peers.includes(w.planet.slug);
-      if(w===main){w.root.position.set(0,-.9,0);w.root.scale.setScalar(.55);}
-      else if(w.root.visible){w.root.position.set(...slots[index%slots.length]);w.root.scale.setScalar(.20+((index++%3)*.018));}
+      const index=peers.indexOf(w.planet.slug),visible=w===main||index>=0;
+      const target=w===main?new T.Vector3(0,-.9,0):index>=0?v3(slots[index]):w.root.position.clone().add(new T.Vector3(-6,1,-5));
+      const scale=w===main?.55:index>=0?.20+index*.018:0;
+      if(animate&&!this.reduced){
+        if(!w.root.visible&&visible){w.root.position.copy(target).add(new T.Vector3(6,0,-4));w.root.scale.setScalar(.02);}
+        if(w.root.visible||visible){
+          w.root.visible=true;
+          items.push({world:w,from:w.root.position.clone(),to:target,fromScale:w.root.scale.x,toScale:scale,visible});
+        }
+      }else{w.root.visible=visible;w.root.position.copy(target);w.root.scale.setScalar(scale);}
     }
-    // Curated relation curves are updated whenever selection changes.
+    this.orbitMotion=items.length?{elapsed:0,duration:.95,items}:null;
+    this.drawRoutes();
+  }
+  drawRoutes(){
     for(const child of [...this.orbit.children])if(child.userData.route){child.geometry.dispose();child.material.dispose();this.orbit.remove(child);}
+    if(this.orbitMotion)return;
     for(const e of this.data.relations){
       const a=this.orbits.find(w=>w.planet.slug===e.from),b=this.orbits.find(w=>w.planet.slug===e.to);
       if(!a||!b||!a.root.visible||!b.root.visible||![e.from,e.to].includes(this.selected.slug))continue;
@@ -85,7 +96,22 @@ export class UniverseScene {
       line.computeLineDistances();line.userData.route=true;this.orbit.add(line);
     }
   }
-  select(planet){if(this.state!=='orbit')return;this.selected=planet;this.layoutOrbit();this.hooks.onSelect?.(planet);}
+  updateOrbit(dt){
+    const m=this.orbitMotion;if(!m||this.paused)return;
+    m.elapsed+=dt;const t=this.reduced?1:ease(clamp(m.elapsed/m.duration,0,1));
+    for(const item of m.items){
+      const root=item.world.root;root.position.lerpVectors(item.from,item.to,t);
+      root.position.y+=Math.sin(t*Math.PI)*.8;
+      root.position.z+=Math.sin(t*Math.PI)*1.2;
+      root.scale.setScalar(item.fromScale+(item.toScale-item.fromScale)*t);
+      if(t===1)root.visible=item.visible;
+    }
+    if(t===1){this.orbitMotion=null;this.drawRoutes();}
+  }
+  select(planet){
+    if(this.state!=='orbit'||planet.slug===this.selected.slug)return;
+    this.selected=planet;this.layoutOrbit(true);this.hooks.onSelect?.(planet);
+  }
   resize(){
     const rect=this.canvas.getBoundingClientRect();this.width=rect.width;this.height=rect.height;
     const cap=this.quality==='low'?.75:this.quality==='high'?1.7:this.adaptive.ratio;
@@ -105,26 +131,67 @@ export class UniverseScene {
   }
   travel(planet,visits=0) {
     if(this.state!=='orbit')return false;
-    const startShip=this.ship.group.getWorldPosition(new T.Vector3());
+    this.select(planet);this.travelVisits=visits;
+    this.cruiseStart=this.ship.group.getWorldPosition(new T.Vector3());
+    this.cruiseRotation=this.ship.group.quaternion.clone();
+    this.cruiseScale=this.ship.group.scale.x;
+    this.cruiseHold=this.orbitMotion&&!this.reduced?this.orbitMotion.duration:0;
+    this.ship.ramp.visible=false;this.ship.legs.visible=false;this.ship.hatch.visible=true;
+    return this.transition('cruising');
+  }
+  prepareWorld(planet,visits=0){
     this.selected=planet;this.path=[];this.graph=null;this.pendingLandmark=null;this.experiment=false;this.experimentElapsed=0;
     if(this.world)releaseWorld(this.world);
     const links=this.data.relations.filter(e=>e.from===planet.slug||e.to===planet.slug).length;
     this.growth=growth(planet.content_units,links,visits);
     this.world=makeWorld({...planet,link_count:links},this.growth.scale,true);this.scene.add(this.world.root);
     this.world.root.quaternion.setFromUnitVectors(v3(SPAWN),new T.Vector3(.02,.78,.626).normalize());
-    this.world.root.scale.setScalar(.55);this.world.root.position.y=-.9;this.orbit.visible=false;
-    this.ship.group.rotation.set(0,0,0);this.ship.group.scale.setScalar(1);
+    this.surfaceRotation=this.world.root.quaternion.clone();
+    this.approachWorldScale=.55/this.growth.scale;
+    this.world.root.scale.setScalar(this.approachWorldScale);this.world.root.position.y=-.9;this.orbit.visible=false;
     this.shipAnchor=attach(this.world.root,this.ship.group,PAD,this.world.radius);
-    this.shipAnchor.updateWorldMatrix(true,false);
-    this.approachStart=this.shipAnchor.worldToLocal(startShip.clone());
-    this.ship.group.position.set(0,9,0);this.ship.ramp.visible=false;
-    this.ship.legs.visible=true;this.ship.hatch.visible=true;
     this.actor.group.removeFromParent();this.actor.group.visible=false;
     attach(this.world.root,this.actor.group,SPAWN,this.world.radius+.025);
     this.actorAnchor=this.actor.group.parent;this.normal=[...SPAWN];
-    this.actor.group.scale.setScalar(1.22);
+    this.actor.group.scale.setScalar(1.22);this.actor.group.rotation.set(0,0,0);
+  }
+  startApproach(){
+    const position=this.ship.group.getWorldPosition(new T.Vector3());
+    const rotation=this.ship.group.getWorldQuaternion(new T.Quaternion());
+    const scale=this.ship.group.getWorldScale(new T.Vector3());
+    const miniature=this.orbits.find(w=>w.planet.slug===this.selected.slug);
+    this.prepareWorld(this.selected,this.travelVisits);
+    this.world.root.quaternion.copy(miniature.root.quaternion);
+    this.approachWorldRotation=this.world.root.quaternion.clone();
+    this.shipAnchor.updateWorldMatrix(true,false);
+    this.approachStart=this.shipAnchor.worldToLocal(position);
+    this.approachRotation=this.shipAnchor.getWorldQuaternion(new T.Quaternion()).invert().multiply(rotation);
+    this.approachScale=scale.x/this.shipAnchor.getWorldScale(new T.Vector3()).x;
+    this.ship.group.position.copy(this.approachStart);this.ship.group.quaternion.copy(this.approachRotation);
+    this.ship.group.scale.setScalar(this.approachScale);this.ship.legs.visible=true;
     this.transition('approaching');
+  }
+  completeLanding(){
+    this.world.root.scale.setScalar(1);this.world.root.position.set(0,0,0);this.world.root.quaternion.copy(this.surfaceRotation);
+    this.ship.group.position.set(0,0,0);this.ship.group.rotation.set(0,0,0);this.ship.group.scale.setScalar(1);
+    this.transition('docked');this.disembark();
+  }
+  restore(planet,position,visits=0){
+    if(this.state!=='orbit')return false;
+    this.prepareWorld(planet,visits);this.world.root.scale.setScalar(1);this.world.root.position.set(0,0,0);
+    const valid=walkable(position.normal,this.world.obstacles);
+    if(valid)this.world.root.quaternion.fromArray(position.quaternion).normalize();
+    this.ship.group.position.set(0,0,0);this.ship.group.rotation.set(0,0,0);this.ship.group.scale.setScalar(1);
+    this.ship.ramp.visible=true;this.ship.hatch.visible=false;this.ship.legs.visible=true;
+    for(const jet of this.ship.jets)jet.visible=false;
+    this.actor.group.visible=true;this.setNormal(valid?position.normal:SPAWN,false);
+    this.actor.group.rotation.y=position.heading;
+    this.transition('exploring');this.lastPose=false;
     return true;
+  }
+  checkpoint(){
+    if(!this.world||this.state!=='exploring')return null;
+    return {normal:[...this.normal],quaternion:this.world.root.quaternion.toArray(),heading:this.actor.group.rotation.y};
   }
   disembark(){
     if(this.state!=='docked')return;
@@ -138,24 +205,24 @@ export class UniverseScene {
     this.path=[];this.pendingLandmark=null;this.boardStart=[...this.normal];
     this.transition('boarding');
   }
-  launch(){if(this.state==='docked')this.transition('launching');}
+  launch(){if(this.state==='docked'){this.launchRotation=this.world.root.quaternion.clone();this.transition('launching');}}
   skip(){
-    if(this.state==='approaching'){
-      this.world.root.scale.setScalar(1);this.world.root.position.y=0;
-      this.ship.group.position.set(0,0,0);this.ship.group.rotation.set(0,0,0);this.transition('docked');
-    }
+    if(this.state==='cruising'){this.startApproach();this.completeLanding();}
+    else if(this.state==='approaching')this.completeLanding();
     else if(this.state==='disembarking'){this.setNormal(SPAWN);this.transition('exploring');}
     else if(this.state==='boarding'){this.actor.group.visible=false;this.ship.ramp.visible=false;this.ship.hatch.visible=true;this.transition('docked');}
     else if(this.state==='launching')this.backToOrbit();
   }
   backToOrbit(){
-    if(this.state!=='orbit')this.transition('orbit');
-    this.ship.group.removeFromParent();this.scene.add(this.ship.group);this.ship.group.scale.setScalar(1);
+    const changed=this.state!=='orbit';
+    if(changed){this.state='orbit';this.elapsed=0;this.keys.clear();}
+    this.scene.attach(this.ship.group);
+    this.orbitShipReturn={from:this.ship.group.position.clone(),rotation:this.ship.group.quaternion.clone(),scale:this.ship.group.scale.x,elapsed:0};
     this.actor.group.removeFromParent();this.actor.group.visible=false;
     if(this.world){releaseWorld(this.world);this.world=null;}
     this.graph=null;this.path=[];this.orbit.visible=true;this.selected=this.selected||this.data.planets[0];this.layoutOrbit();
     this.pathLine=null;
-    this.hooks.onState?.('orbit');
+    if(changed)this.hooks.onState?.('orbit');
   }
   returnToShip(){
     if(this.state!=='exploring')return;
@@ -217,7 +284,7 @@ export class UniverseScene {
   }
   cameraPose(){
     const aspect=this.camera.aspect;
-    const orbit=this.state==='orbit';
+    const orbit=['orbit','cruising'].includes(this.state);
     const radius=orbit?5:this.world?.radius||5;
     const framing=orbit?1.4:this.overview?1.8:aspect>1.1?1.52:1.18;
     const distance=radius/(Math.sin(19*Math.PI/180)*Math.min(aspect,1.12))*framing;
@@ -290,24 +357,45 @@ export class UniverseScene {
     const raw=this.lastTime?(time-this.lastTime)/1000:1/60,dt=Math.min(.04,raw);this.lastTime=time;
     if(!this.paused)this.elapsed+=dt;
     const duration=this.reduced ? .1 : 4.2;
+    this.updateOrbit(dt);
     if(this.state==='orbit'){
-      for(const w of this.orbits)if(!this.reduced)w.root.rotation.y+=dt*.035;
-      this.ship.group.position.set(-3.3,-3.6,12);
-      this.ship.group.rotation.set(.18,-.6,-.2);this.ship.group.scale.setScalar(1.2);
+      for(const w of this.orbits)if(!this.reduced&&!this.paused)w.root.rotation.y+=dt*.035;
+      const idle=new T.Vector3(this.width>600?-3.3:-1.8,-2.2,7),rotation=new T.Quaternion().setFromEuler(new T.Euler(.18,-.6,-.2));
+      const returning=this.orbitShipReturn;
+      if(returning){
+        if(!this.paused)returning.elapsed+=dt;
+        const k=this.reduced?1:ease(clamp(returning.elapsed/.95,0,1));
+        this.ship.group.position.lerpVectors(returning.from,idle,k);this.ship.group.quaternion.slerpQuaternions(returning.rotation,rotation,k);
+        this.ship.group.scale.setScalar(returning.scale+(1.2-returning.scale)*k);
+        if(k===1)this.orbitShipReturn=null;
+      }else{this.ship.group.position.copy(idle);this.ship.group.quaternion.copy(rotation);this.ship.group.scale.setScalar(1.2);}
       this.ship.ramp.visible=false;this.ship.legs.visible=false;
       for(const jet of this.ship.jets)jet.visible=true;
     }else if(!this.paused){
       const t=ease(clamp(this.elapsed/duration,0,1));
-      if(this.state==='approaching'){
+      if(this.state==='cruising'){
+        const k=ease(clamp((this.elapsed-this.cruiseHold)/(this.reduced?.1:2.2),0,1));
+        const end=new T.Vector3(0,1.6,5),mid=this.cruiseStart.clone().lerp(end,.5).add(new T.Vector3(.5,2,1));
+        const curve=new T.QuadraticBezierCurve3(this.cruiseStart,mid,end);
+        this.ship.group.position.copy(curve.getPoint(k));
+        const rotation=new T.Quaternion().setFromEuler(new T.Euler(-.12,-.25,.12));
+        this.ship.group.quaternion.slerpQuaternions(this.cruiseRotation,rotation,k);
+        this.ship.group.scale.setScalar(this.cruiseScale+(1-this.cruiseScale)*k);
+        for(const jet of this.ship.jets){jet.visible=true;jet.scale.y=.8+.12*Math.sin(time*.01);}
+        if(k===1)this.startApproach();
+      }else if(this.state==='approaching'){
         const approach=ease(clamp(this.elapsed/duration/.7,0,1));
-        this.world.root.scale.setScalar(.55+.45*approach);this.world.root.position.y=-.9*(1-approach);
+        this.world.root.scale.setScalar(this.approachWorldScale+(1-this.approachWorldScale)*approach);this.world.root.position.y=-.9*(1-approach);
+        this.world.root.quaternion.slerpQuaternions(this.approachWorldRotation,this.surfaceRotation,approach);
         if(this.elapsed/duration<.7){
           const curve=new T.QuadraticBezierCurve3(this.approachStart,new T.Vector3(-2,5,3),new T.Vector3(0,1.5,0));
           this.ship.group.position.copy(curve.getPoint(approach));
         }else this.ship.group.position.set(0,1.5*(1-ease(clamp((this.elapsed/duration-.7)/.3,0,1))),0);
-        this.ship.group.rotation.y=-.22*(1-t);
+        this.ship.group.quaternion.slerpQuaternions(this.approachRotation,new T.Quaternion(),t);
+        this.ship.group.scale.setScalar(this.approachScale+(1-this.approachScale)*approach);
+        this.ship.legs.visible=t>.55;
         for(const jet of this.ship.jets){jet.visible=true;jet.scale.y=.5+.12*Math.sin(time*.01);}
-        if(t>=1){this.ship.group.position.y=0;this.transition('docked');}
+        if(t>=1)this.completeLanding();
       }else if(this.state==='disembarking'){
         const k=ease(clamp(this.elapsed/(this.reduced ? .1 : 1.5),0,1));
         this.setNormal(slerp(radial(27,-25),SPAWN,k));
@@ -319,7 +407,8 @@ export class UniverseScene {
         if(k>=1){this.actor.group.visible=false;this.ship.ramp.visible=false;this.ship.hatch.visible=true;this.transition('docked');}
       }else if(this.state==='launching'){
         this.ship.group.position.y=t*10;for(const jet of this.ship.jets)jet.visible=true;
-        this.world.root.scale.setScalar(1-.6*t);
+        this.world.root.scale.setScalar(1-(1-this.approachWorldScale)*t);this.world.root.position.y=-.9*t;
+        this.world.root.quaternion.slerpQuaternions(this.launchRotation,this.orbits.find(w=>w.planet.slug===this.selected.slug).root.quaternion,t);
         if(t>=1)this.backToOrbit();
       }else for(const jet of this.ship.jets)jet.visible=false;
     }
@@ -353,6 +442,8 @@ export class UniverseScene {
   diagnostics(){
     const frames=[...this.frames].sort((a,b)=>a-b),avg=frames.reduce((a,b)=>a+b,0)/(frames.length||1);
     return {state:this.state,planet:this.selected.slug,normal:this.normal,radius:this.world?.radius,
+      orbitAnimating:Boolean(this.orbitMotion),orbitPositions:this.orbits.filter(w=>w.root.visible).map(w=>({slug:w.planet.slug,position:w.root.position.toArray(),scale:w.root.scale.x})),
+      shipPosition:this.ship.group.getWorldPosition(new T.Vector3()).toArray(),shipScreen:this.ship.group.getWorldPosition(new T.Vector3()).project(this.camera).toArray(),shipVisible:this.ship.group.visible,
       cameraSettled:this.camera.position.distanceTo(this.cameraPose().goal)<.03,
       actorVisible:this.actor.group.visible,pathLength:this.path.length,experiment:Boolean(this.experiment),
       papersX:this.world?.yard.papers.position.x,missingCandidateVisible:this.world?.yard.missingOption.visible,

@@ -85,7 +85,7 @@ export function findPath(start,end,graph) {
   return null;
 }
 export const TRANSITIONS = {
-  orbit:['approaching'],approaching:['docked','orbit'],docked:['disembarking','launching','orbit'],
+  orbit:['cruising','exploring'],cruising:['approaching','orbit'],approaching:['docked','orbit'],docked:['disembarking','launching','orbit'],
   disembarking:['exploring','orbit'],exploring:['boarding','orbit'],boarding:['docked','orbit'],
   launching:['orbit']
 };

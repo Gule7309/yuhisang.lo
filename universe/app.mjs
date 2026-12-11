@@ -2,16 +2,26 @@ import {strings} from './i18n.mjs';
 import {planetFromHash,angle} from './core.mjs';
 import {SharedVisits} from './metrics.mjs';
 import {Soundscape} from './audio.mjs';
+import {readJourney,saveJourney} from './journey.mjs';
 
 const $=s=>document.querySelector(s);
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let language='en',scene=null,data=null,selected=null,opener=null,afterLaunch=null,pendingVisit=null,snapshot=null;
 let LANDMARKS=[];
-let joystickEnabled=false;
+let joystickEnabled=false,returningToOrbit=false,progressAt=0,leaveOpener=null,journeyStorage=null;
+let journey={version:1,mode:'orbit',selected:null,positions:{}};
+try{journeyStorage=localStorage;}catch{}
+function persistProgress(){
+  if(!scene||!data)return;
+  const position=scene.checkpoint();
+  if(position){journey.positions[scene.selected.slug]=position;journey.mode='surface';journey.selected=scene.selected.slug;}
+  else if(scene.state==='orbit'){journey.mode='orbit';journey.selected=scene.selected.slug;}
+  saveJourney(journeyStorage,journey);
+}
 const audio=new Soundscape();
 try{language=localStorage.getItem('gule-language')==='zh'?'zh':'en';}catch{}
 const hashLanguage=new URLSearchParams(location.hash.slice(1)).get('lang');
-if(['en','zh'].includes(hashLanguage))language=hashLanguage;
+if(['en','zh'].includes(hashLanguage)){language=hashLanguage;try{localStorage.setItem('gule-language',language);}catch{}}
 const t=k=>strings[language][k]||strings.en[k]||k;
 const tr=(p,key)=>p?.[key+'_'+language]||p?.[key+'_en']||'';
 const short=p=>({'home':language==='zh'?'Gule 的思想宇宙':"Gule's little universe",
@@ -43,7 +53,7 @@ function destination(p){
   $('#destination-summary').textContent=tr(p,'summary');
   $('#read-directly').href=url(p);
   document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===p.kind)));
-  if(scene)scene.selected=p;
+  if(scene?.state==='orbit')persistProgress();
 }
 function localize(){
   document.documentElement.lang=language==='zh'?'zh-Hant':'en';
@@ -78,38 +88,41 @@ function renderState(state){
     $('#surface-status').textContent=tr(p,'status');
     document.querySelector('[data-landmark="station"] span:last-child').textContent=t(p.kind==='project'?'workshop':p.kind==='idea'?'observatory':'station');
   }
-  const hints={orbit:'orbitHint',approaching:'approachHint',docked:'dockedHint',disembarking:'disembarkHint',
+  const hints={orbit:'orbitHint',cruising:'cruiseHint',approaching:'approachHint',docked:'dockedHint',disembarking:'disembarkHint',
     exploring:matchMedia('(pointer:coarse)').matches?'walkHint':'keyboardHint',boarding:'boardingHint',launching:'launchHint'};
   $('#movement-hint').textContent=t(hints[state]);
   $('#scene-announcement').textContent=t(hints[state]);
-  const primary={docked:'disembark',exploring:'places',approaching:'skip',disembarking:'skip',boarding:'skip',launching:'skip'};
+  const primary={docked:'disembark',exploring:'places',cruising:'skip',approaching:'skip',disembarking:'skip',boarding:'skip',launching:'skip'};
   $('#surface-action').textContent=t(primary[state]||'places');
   $('#ship-button').hidden=!['docked','exploring'].includes(state);
   $('#ship-button').textContent=t(state==='docked'?'depart':'board');
   $('#globe-button').hidden=state!=='exploring';
   $('#surface-read').hidden=!['docked','exploring'].includes(state);
   if(state==='exploring'){
+    persistProgress();
+    if(returningToOrbit)setTimeout(()=>{if(scene?.state==='exploring')scene.board();},0);
     visits?.start(p.slug);
     if(pendingVisit){const id=pendingVisit;pendingVisit=null;scene.visit(id);}
   }else if(visits)visits.active=null;
-  if(state==='docked'&&afterLaunch)setTimeout(()=>scene.launch(),0);
-  if(state==='orbit'&&afterLaunch){
-    const next=afterLaunch;afterLaunch=null;
-    setTimeout(()=>{scene.select(next);destination(next);travel(next);},20);
+  if(state==='docked'&&returningToOrbit)setTimeout(()=>{if(scene?.state==='docked')scene.launch();},0);
+  if(state==='orbit'&&returningToOrbit){
+    const next=afterLaunch;afterLaunch=null;returningToOrbit=false;persistProgress();
+    if(next)setTimeout(()=>travel(next),20);
   }
 }
+function depart(next=null){
+  persistProgress();closePanel();afterLaunch=next;returningToOrbit=true;
+  if(scene.state==='exploring')scene.board();
+  else if(scene.state==='docked')scene.launch();
+  // During arrival/boarding, the next stable state continues this request.
+}
 function travel(p){
-  if(!scene)return;closePanel();
+  if(!scene||!p)return;closePanel();
   if(scene.state==='orbit'){
-    scene.select(p);destination(p);persistHash(p);
+    scene.select(p);destination(p);persistHash(p);persistProgress();
     scene.travel(p,snapshot?.[p.slug]||0);
     $('#universe-canvas').focus({preventScroll:true});
-  }else{
-    afterLaunch=p;
-    if(scene.state==='exploring'){scene.returnToShip();scene.board();}
-    else if(scene.state==='docked')scene.launch();
-    else{scene.skip();if(scene.state==='exploring'){scene.returnToShip();scene.board();}}
-  }
+  }else depart(p);
 }
 function openPanel(title,html,eyebrow=''){
   const panel=$('#panel');
@@ -128,6 +141,26 @@ $('#panel').addEventListener('click',event=>{if(event.target===$('#panel')){
 }});
 $('#panel').addEventListener('close',()=>{
   scene?.setPaused(false);if(opener?.isConnected)opener.focus({preventScroll:true});
+});
+function requestPortfolio(target){
+  const safe=safeURL(target);if(!safe)return;
+  leaveOpener=document.activeElement;persistProgress();scene?.setPaused(true);
+  $('#leave-confirm').href=safe;
+  if(!$('#leave-dialog').open)$('#leave-dialog').showModal();
+  $('#leave-cancel').focus();
+}
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href]');
+  if(!link||link.closest('#leave-dialog')||link.id==='portfolio-link'||event.defaultPrevented)return;
+  const target=new URL(link.href,location.href),base=new URL('../',location.href);
+  if(target.origin!==base.origin||!target.pathname.startsWith(base.pathname)||target.pathname.startsWith(new URL('./',location.href).pathname))return;
+  event.preventDefault();requestPortfolio(target.href);
+});
+$('#leave-cancel').addEventListener('click',()=>$('#leave-dialog').close());
+$('#leave-confirm').addEventListener('click',()=>persistProgress());
+$('#leave-dialog').addEventListener('close',()=>{
+  scene?.setPaused($('#panel').open);
+  if(leaveOpener?.isConnected)leaveOpener.focus({preventScroll:true});
 });
 function panelLinks(p){
   const github=safeURL(p.github);
@@ -232,7 +265,7 @@ function openWorlds(filter='all'){
     $('#world-results').querySelectorAll('[data-select]').forEach(b=>b.addEventListener('click',()=>{
       const p=data.planets.find(p=>p.slug===b.dataset.select);
       if(scene?.state==='orbit'){closePanel();scene.select(p);destination(p);$('#travel-button').focus();}
-      else if(scene)travel(p);else location.href=url(p);
+      else if(scene)travel(p);else requestPortfolio(url(p));
     }));
   };
   $('#world-search').addEventListener('input',render);
@@ -288,6 +321,7 @@ function updateMarkers(s){
     }
   }
   visits?.tick();
+  if(performance.now()-progressAt>1000){progressAt=performance.now();persistProgress();}
 }
 let visits;
 $('#worlds-button').addEventListener('click',()=>{if(data)openWorlds();});
@@ -304,9 +338,9 @@ $('#surface-action').addEventListener('click',()=>{
   else if(scene.state==='exploring')openPlaces();else scene.skip();
 });
 $('#ship-button').addEventListener('click',()=>{
-  if(scene.state==='docked')scene.launch();else{scene.returnToShip();scene.board();}
+  if(scene.state==='docked')scene.launch();else{persistProgress();scene.board();}
 });
-$('#universe-back').addEventListener('click',()=>{afterLaunch=null;scene.backToOrbit();destination(scene.selected);});
+$('#universe-back').addEventListener('click',()=>depart());
 $('#globe-button').addEventListener('click',()=>{
   scene.overview=!scene.overview;$('#globe-button').setAttribute('aria-pressed',String(scene.overview));
   $('#globe-button').setAttribute('aria-label',t(scene.overview?'normalView':'overview'));
@@ -336,7 +370,8 @@ $('#portfolio-link').addEventListener('click',event=>{
     }
   }catch{}
 });
-window.addEventListener('pagehide',()=>{if(scene){scene.dispose();scene=null;}audio.dispose();});
+window.addEventListener('pagehide',()=>{persistProgress();if(scene){scene.dispose();scene=null;}audio.dispose();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)persistProgress();});
 window.addEventListener('pageshow',event=>{if(event.persisted&&!scene)location.reload();});
 $('#joystick').addEventListener('pointerdown',event=>{
   if(!scene||scene.paused)return;
@@ -361,7 +396,9 @@ try {
   if(!response.ok)throw Error('Universe data unavailable');
   data=await response.json();
   if(!Array.isArray(data.planets)||!data.planets.length)throw Error('No destinations');
-  selected=planetFromHash(location.hash,data.planets)||data.planets.find(p=>p.slug===data.default_planet)||data.planets[0];
+  journey=readJourney(journeyStorage,data.planets);
+  const linked=planetFromHash(location.hash,data.planets),resumeSurface=journey.mode==='surface';
+  selected=linked||data.planets.find(p=>p.slug===journey.selected)||data.planets.find(p=>p.slug===data.default_planet)||data.planets[0];
   visits=new SharedVisits(data.metrics_endpoint,value=>{snapshot=value;});visits.load();
   destination(selected);
   $('#orbit-labels').innerHTML=data.planets.map(p=>'<span data-slug="'+e(p.slug)+'">'+e(short(p))+'</span>').join('');
@@ -373,7 +410,9 @@ try {
   });
   scene.select(selected);$('#travel-button').disabled=false;$('#loading').hidden=true;
   document.body.dataset.ready='true';localize();
-  if(planetFromHash(location.hash,data.planets))travel(selected);
+  const saved=journey.positions[selected.slug];
+  if(saved&&(linked||resumeSurface)){scene.restore(selected,saved,snapshot?.[selected.slug]||0);destination(selected);persistHash(selected);}
+  else if(linked)travel(selected);
   // Read-only diagnostics are exposed only in an explicitly requested QA session.
   if(new URLSearchParams(location.search).get('qa')==='1')Object.defineProperty(window,'universeDiagnostics',{get:()=>scene?.diagnostics()});
 }catch(error){
