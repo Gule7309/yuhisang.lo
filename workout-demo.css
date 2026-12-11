@@ -1,0 +1,11 @@
+.workout-demo{border-top:1px solid #dbe3ec;padding-top:1.5rem}
+.workout-demo [hidden]{display:none!important}
+.workout-demo-notice{font-size:.9rem;color:#40546b}
+.workout-demo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.75rem;margin:1rem 0}
+.workout-demo dl>div{background:#f3f6fa;color:#20344b;padding:.75rem;border:1px solid #dbe3ec;border-radius:5px}
+.workout-demo dt{font-size:.9rem;overflow-wrap:anywhere}
+.workout-demo dd{margin:.35rem 0 0;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.workout-demo-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.workout-demo button{font:inherit;color:#253f5c;background:#fff;border:1px solid #8294a8;border-radius:4px;min-height:44px;max-width:100%;padding:.6rem .8rem;white-space:normal}
+.workout-demo button:focus-visible{outline:3px solid #245f91;outline-offset:3px}
+.workout-demo-status{border-left:3px solid #245f91;background:#f3f6fa;color:#20344b;padding:.75rem 1rem;margin-top:1rem;overflow-wrap:anywhere}
