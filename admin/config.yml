@@ -308,6 +308,11 @@ collections:
         widget: string
         required: false
         hint: Google Play public tester opt-in URL (play.google.com/apps/testing/package). Blank hides the button.
+      - name: android_beta_download_url
+        label: Android beta download (testers only) / Android 測試版下載
+        widget: string
+        required: false
+        hint: Google Play listing for enrolled testers, not a public release. Blank hides the button.
       - name: ios_beta_url
         label: iOS public TestFlight / iOS 測試
         widget: string
