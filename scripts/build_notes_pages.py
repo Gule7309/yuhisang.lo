@@ -106,6 +106,7 @@ def note_detail(item: dict, published: dict[str, dict], profile: dict, lang: str
         f'<p class="notes-disclosure" role="note">{base.escape(l["disclosure"])}</p>'
         f'<article class="notes-body">{base.paragraphs(body)}</article>'
         f'<div class="notes-external">{extra}</div>'
+        + base.universe_link("idea-" + slug,lang)
         + link_notes(item,published,lang)
     )
     return base.shell(profile,lang,head,main,note_path(slug,"en"),note_path(slug,"zh"),

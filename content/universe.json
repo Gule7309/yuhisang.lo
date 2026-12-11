@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "default_planet": "home",
+  "metrics_endpoint": "",
+  "appearance": [
+    {"slug": "authority-aware-agents", "accent": "#8ab8f0", "seed": 17},
+    {"slug": "when2ask", "accent": "#b8a3db", "seed": 31},
+    {"slug": "pixelfit", "accent": "#a5b77c", "seed": 43},
+    {"slug": "trading-radar", "accent": "#82bdba", "seed": 57},
+    {"slug": "tavi", "accent": "#e8b27d", "seed": 71}
+  ],
+  "relations": [
+    {
+      "from": "authority-aware-agents", "to": "when2ask",
+      "reason_en": "Clarifying what a user means and confirming what they authorize are different decisions.",
+      "reason_zh": "釐清使用者的意圖，以及確認已授權的行動，是兩個不同的決策。"
+    },
+    {
+      "from": "authority-aware-agents", "to": "tavi",
+      "reason_en": "Reviewing uncertain travel changes makes the boundary between suggesting and acting tangible.",
+      "reason_zh": "在變更旅遊安排前先檢視不確定性，讓建議與實際行動的邊界更具體。"
+    },
+    {
+      "from": "when2ask", "to": "trading-radar",
+      "reason_en": "Both investigate the limits of an agent's available evidence and possible interpretations.",
+      "reason_zh": "兩者都關注 Agent 可用證據與可能解釋的限制。"
+    },
+    {
+      "from": "idea-asking-before-acting", "to": "authority-aware-agents",
+      "reason_en": "This working note develops the distinction between clarification, confirmation, and execution.",
+      "reason_zh": "這篇工作筆記進一步思考澄清、確認與執行之間的差異。"
+    },
+    {
+      "from": "idea-missing-hypothesis", "to": "when2ask",
+      "reason_en": "The note explores the candidate-set incompleteness behind the controlled stress test.",
+      "reason_zh": "這篇筆記探討受控測試背後的候選集合不完整問題。"
+    }
+  ]
+}

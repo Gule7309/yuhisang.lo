@@ -1,0 +1,8 @@
+{
+  "package": "three",
+  "version": "0.187.0",
+  "source": "https://registry.npmjs.org/three/-/three-0.187.0.tgz",
+  "license": "MIT",
+  "build": "esbuild@0.28.2 --bundle --minify --format=esm --legal-comments=external",
+  "sha256": "f0b701b88055285086b2c913486b1230b74c298713780cfdfe69381ece446f43"
+}

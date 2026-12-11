@@ -11,6 +11,7 @@ const ROUTES=[
   {path:'zh/overview/',marker:'overview-grid'},
   {path:'journey/',marker:'data-journey-count'},
   {path:'notes/',marker:'data-archive-search'},
+  {path:'universe/',marker:'id="universe-canvas"'},
   {path:'notes/asking-before-acting/',marker:'notes-disclosure'},
   {path:'zh/journey/',marker:'data-journey-count'},
   {path:'zh/notes/',marker:'data-archive-search'},

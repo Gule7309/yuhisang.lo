@@ -230,7 +230,8 @@ def shell(profile: dict, lang: str, head_html: str, main: str,
     nav = (f'<a href="{home}#about">{escape(label["about"])}</a>'
            f'<a href="{escape(research_url)}"{research_current}>{escape(label["research"])}</a>'
            f'<a href="{escape(index_path(lang))}"{projects_current}>{escape(label["projects"])}</a>'
-           f'<a href="{home}#contact">{escape(label["contact"])}</a>')
+           f'<a href="{home}#contact">{escape(label["contact"])}</a>'
+           f'<a href="{PREFIX}/universe/#lang={lang}">{"探索宇宙" if lang == "zh" else "Explore"} ↗</a>')
     return (
         '<!doctype html><html lang="' + ("zh-Hant" if lang == "zh" else "en") + '"><head>'
         + head_html + '</head><body><a href="#main" class="skip">' + ('跳至主要內容' if lang == 'zh' else 'Skip to content') + '</a>'
@@ -241,8 +242,15 @@ def shell(profile: dict, lang: str, head_html: str, main: str,
         f'<a{zh_class} href="{escape(chinese)}" lang="zh-Hant">中文</a>'
         '</div></div></header><div class="layout">'
         '<aside class="sidebar">' + aside + '</aside>'
-        '<main class="content ' + escape(main_class) + '" id="main">' + main + '</main></div></body></html>'
+        '<main class="content ' + escape(main_class) + '" id="main">' + main + '</main></div>'
+        f'<script defer src="{PREFIX}/universe-entry.js"></script></body></html>'
     )
+
+
+def universe_link(slug: str, lang: str) -> str:
+    label = "在 3D 星球探索" if lang == "zh" else "Explore in 3D"
+    return (f'<a class="case-link universe-detail-link" href="{PREFIX}/universe/#planet={escape(slug)}&amp;lang={lang}">'
+            f'{icon("bi-stars")}{label}</a>')
 
 
 def paragraphs(raw: str) -> str:
@@ -578,7 +586,7 @@ def details(item: dict, profile: dict, lang: str) -> str:
         f'<div class="case-status">{badge(item, lang)}'
         f'<span class="case-year">{escape(item.get("year") or "")}</span></div>'
         f'<p class="case-lead">{escape(summary)}</p>'
-        + tags(item) + resource_links(item, lang)
+        + tags(item) + resource_links(item, lang) + universe_link(slug, lang)
         + (f'<a class="case-technical-jump" href="#architecture">'
            f'{icon("bi-diagram-3")}{escape(LABELS[lang]["technical_jump"])}</a>'
            if technical_rows(item, "architecture_layers") else "")

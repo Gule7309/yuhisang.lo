@@ -1,0 +1,126 @@
+{
+  "result": "PASS",
+  "environment": "Headless Chromium / software WebGL; mobile viewport emulation, not physical phone performance",
+  "cases": [
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.2375190566553417,
+          0.4644128455262952,
+          0.853173725940811
+        ],
+        "radius": 5.700000000000001,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.2053858744590501,
+          0.03660620411094106,
+          -0.0634716613331158,
+          0.97593441203848
+        ],
+        "walkingDistance": 0.14400000000002014,
+        "frameSamples": 103,
+        "fps": 23.77022180463217,
+        "p95": 83.29999999999973,
+        "renderCalls": 69,
+        "triangles": 17474,
+        "geometries": 44,
+        "textures": 2,
+        "pixelRatio": 1,
+        "adaptiveLevel": 1,
+        "renderedFrames": 103,
+        "drawingBuffer": {
+          "width": 1440,
+          "height": 1000
+        },
+        "webgl": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "journey": "PASS",
+      "geometryCounts": [
+        84,
+        84,
+        84,
+        84,
+        84
+      ],
+      "diagnostics": {
+        "state": "exploring",
+        "planet": "authority-aware-agents",
+        "normal": [
+          -0.24135138777547172,
+          0.46270049475565117,
+          0.8530285808645157
+        ],
+        "radius": 5.700000000000001,
+        "cameraSettled": true,
+        "actorVisible": true,
+        "pathLength": 0,
+        "experiment": false,
+        "papersX": -0.35,
+        "missingCandidateVisible": false,
+        "worldQuaternion": [
+          -0.20600057842838332,
+          0.038038114847621325,
+          -0.06485226843252671,
+          0.9756592882687923
+        ],
+        "walkingDistance": 0.12005999999965966,
+        "frameSamples": 52,
+        "fps": 30.892312566834335,
+        "p95": 33.299999999999955,
+        "renderCalls": 69,
+        "triangles": 17474,
+        "geometries": 44,
+        "textures": 2,
+        "pixelRatio": 1,
+        "adaptiveLevel": 0,
+        "renderedFrames": 52,
+        "drawingBuffer": {
+          "width": 390,
+          "height": 844
+        },
+        "webgl": true
+      }
+    }
+  ],
+  "screenshots": [
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/docked-1440.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/exploration-1440.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/experiment-1440.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/orbit-1440.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/docked-390.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/exploration-390.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/experiment-390.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/orbit-390.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/orbit-320.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/approach-animated.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/joystick.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/fallback.png",
+    "/workspace/scratch/244db90c3d80/academic-portfolio/artifacts/uiqa/universe/homepage-entry.png"
+  ],
+  "errors": []
+}

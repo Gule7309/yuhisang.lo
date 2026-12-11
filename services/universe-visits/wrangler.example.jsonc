@@ -1,0 +1,21 @@
+{
+  "name": "gule-universe-visits",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "vars": {
+    "ALLOWED_ORIGIN": "https://gule7309.github.io",
+    "ALLOWED_PLANETS": "home,when2ask,authority-aware-agents,trading-radar,vr-dementia,pixelfit,tavi,gptl,idea-asking-before-acting,idea-missing-hypothesis"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "gule-universe-visits",
+    "database_id": "REPLACE_WITH_CREATED_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }],
+  "ratelimits": [{
+    "name": "VISIT_LIMITER",
+    "namespace_id": "1042",
+    "simple": {"limit": 30, "period": 60}
+  }],
+  "triggers": {"crons": ["0 19 * * *"]}
+}

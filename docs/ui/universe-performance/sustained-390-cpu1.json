@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-02T06:23:11.608Z",
+  "profile": {
+    "label": "sustained-390-cpu1",
+    "width": 390,
+    "height": 844,
+    "dpr": 3,
+    "cpu": 1,
+    "seconds": 300,
+    "quality": "auto"
+  },
+  "runtimeHashes": {
+    "scene.mjs": "db21ae1d572d45c34184698657dde7c22c53d6535bb08e70c5bdc7aa84dcd7a1",
+    "performance.mjs": "312dbf286a0bb35f7cf361989c5148531bd47480de689d22433e1c7ebb85a140"
+  },
+  "environment": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "vendor": "Google Inc. (Google)",
+    "dpr": 3,
+    "browser": "158.0.8127.0",
+    "node": "v24.22.3",
+    "hostCPUs": 9
+  },
+  "physicalPhoneAcceptance": "NOT_TESTED",
+  "limitations": [
+    "Headless Chromium with software WebGL, not an Android handset or Android emulator.",
+    "CPU multiplier is relative to this host; it does not emulate a specific phone GPU, battery or thermal throttling.",
+    "Input timing is trusted-touch delivery to observed scene motion, not end-to-end display latency."
+  ],
+  "summary": {
+    "frames": 17811,
+    "fps": 59.3723946865857,
+    "p50_ms": 16.69999999999709,
+    "p95_ms": 16.79999999998836,
+    "p99_ms": 16.800000000046566,
+    "over_50_ms": 5,
+    "over_100_ms": 0
+  },
+  "minutes": [
+    {
+      "minute": 1,
+      "frames": 3453,
+      "fps": 57.568325917083605,
+      "p50_ms": 16.69999999999709,
+      "p95_ms": 16.80000000000291,
+      "p99_ms": 33.399999999999636,
+      "over_50_ms": 3,
+      "over_100_ms": 0
+    },
+    {
+      "minute": 2,
+      "frames": 3600,
+      "fps": 59.98570340735458,
+      "p50_ms": 16.69999999999709,
+      "p95_ms": 16.70000000001164,
+      "p99_ms": 16.80000000000291,
+      "over_50_ms": 0,
+      "over_100_ms": 0
+    },
+    {
+      "minute": 3,
+      "frames": 3583,
+      "fps": 59.719154964790214,
+      "p50_ms": 16.699999999982538,
+      "p95_ms": 16.79999999998836,
+      "p99_ms": 16.800000000017462,
+      "over_50_ms": 0,
+      "over_100_ms": 0
+    },
+    {
+      "minute": 4,
+      "frames": 3589,
+      "fps": 59.819059429043826,
+      "p50_ms": 16.699999999982538,
+      "p95_ms": 16.70000000001164,
+      "p99_ms": 16.800000000017462,
+      "over_50_ms": 2,
+      "over_100_ms": 0
+    },
+    {
+      "minute": 5,
+      "frames": 3586,
+      "fps": 59.76905742896382,
+      "p50_ms": 16.699999999982538,
+      "p95_ms": 16.70000000001164,
+      "p99_ms": 16.800000000017462,
+      "over_50_ms": 0,
+      "over_100_ms": 0
+    }
+  ],
+  "inputs": {
+    "samples": [
+      {
+        "ms": 27.699999999953434,
+        "pointer": "touch"
+      },
+      {
+        "ms": 42.59999999997672,
+        "pointer": "touch"
+      },
+      {
+        "ms": 40.5,
+        "pointer": "touch"
+      },
+      {
+        "ms": 37.09999999997672,
+        "pointer": "touch"
+      },
+      {
+        "ms": 35.20000000006985,
+        "pointer": "touch"
+      },
+      {
+        "ms": 35.800000000046566,
+        "pointer": "touch"
+      }
+    ],
+    "p50_ms": 37.09999999997672,
+    "p95_ms": 42.59999999997672
+  },
+  "longtasks": {
+    "count": 1,
+    "totalMs": 56,
+    "maxMs": 56
+  },
+  "contextLosses": 0,
+  "elapsedMs": 300009,
+  "errors": [],
+  "snapshots": [
+    {
+      "seconds": 0.003,
+      "pixelRatio": 1.35,
+      "fps_window": 35.0963262071438,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 0,
+      "renderedFrames": 130,
+      "adaptiveLevel": 0,
+      "drawingBuffer": {
+        "width": 526,
+        "height": 1139
+      },
+      "usedHeapBytes": 8685704
+    },
+    {
+      "seconds": 31.526,
+      "pixelRatio": 1,
+      "fps_window": 56.96382796923953,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 37.36079999984823,
+      "renderedFrames": 1877,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 11447404
+    },
+    {
+      "seconds": 61.569,
+      "pixelRatio": 1,
+      "fps_window": 60.003600216013,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 51.79013999977829,
+      "renderedFrames": 3678,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 8572776
+    },
+    {
+      "seconds": 91.607,
+      "pixelRatio": 1,
+      "fps_window": 60.00240009600398,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 61.509599999731016,
+      "renderedFrames": 5480,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 12640948
+    },
+    {
+      "seconds": 121.635,
+      "pixelRatio": 1,
+      "fps_window": 60.003600216013,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 71.22905999968448,
+      "renderedFrames": 7281,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 11255776
+    },
+    {
+      "seconds": 151.668,
+      "pixelRatio": 1,
+      "fps_window": 60.00240009600398,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 80.94851999964216,
+      "renderedFrames": 9074,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 9472268
+    },
+    {
+      "seconds": 181.71,
+      "pixelRatio": 1,
+      "fps_window": 58.44307644354418,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 90.66833999960235,
+      "renderedFrames": 10869,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 9335444
+    },
+    {
+      "seconds": 211.745,
+      "pixelRatio": 1,
+      "fps_window": 60.00360021601317,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 120.94901999946397,
+      "renderedFrames": 12669,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 13048152
+    },
+    {
+      "seconds": 241.783,
+      "pixelRatio": 1,
+      "fps_window": 60.00360021601282,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 139.0323599993804,
+      "renderedFrames": 14463,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 11929148
+    },
+    {
+      "seconds": 271.812,
+      "pixelRatio": 1,
+      "fps_window": 60.00240009600398,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 168.4913399992507,
+      "renderedFrames": 16264,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 9302104
+    },
+    {
+      "seconds": 300.006,
+      "pixelRatio": 1,
+      "fps_window": 60.00360021601282,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 192.9704399991585,
+      "renderedFrames": 17942,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 13351224
+    },
+    {
+      "seconds": 300.008,
+      "pixelRatio": 1,
+      "fps_window": 60.00360021601282,
+      "calls": 95,
+      "triangles": 7550,
+      "geometries": 43,
+      "textures": 2,
+      "walkingDistance": 192.9704399991585,
+      "renderedFrames": 17942,
+      "adaptiveLevel": 1,
+      "drawingBuffer": {
+        "width": 390,
+        "height": 844
+      },
+      "usedHeapBytes": 13394676
+    }
+  ]
+}
