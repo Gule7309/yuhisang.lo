@@ -35,7 +35,7 @@ class DistributionTests(unittest.TestCase):
 
     def test_correct_channel_urls(self):
         for field, url in (("play_store_url", self.play), ("app_store_url", self.app),
-                           ("android_beta_url", self.beta), ("ios_beta_url", self.flight),
+                           ("android_beta_url", self.beta), ("android_beta_download_url", self.play), ("ios_beta_url", self.flight),
                            ("test_group_url", "https://groups.google.com/g/example")):
             self.assertEqual(distribution.public_url(field, url), url)
         for field, url in (("play_store_url", self.beta), ("android_beta_url", self.play),
@@ -45,6 +45,20 @@ class DistributionTests(unittest.TestCase):
                            ("test_group_url", "https://user:secret@example.com/group"),
                            ("test_group_url", "https://[invalid")):
             self.assertEqual(distribution.public_url(field, url), "")
+
+    def test_ordered_beta_and_store_not_mislabeled(self):
+        item = dict(self.item, test_group_url="https://groups.google.com/g/example",
+                    android_beta_url=self.beta, android_beta_download_url=self.play)
+        for lang in ("en", "zh"):
+            page = distribution.markup(item, lang)
+            self.assertIn("<ol>", page)
+            self.assertEqual(page.count("<li>"), 2)
+            self.assertLess(page.index("groups.google.com"), page.index(self.beta))
+            self.assertLess(page.index(self.beta), page.index(self.play))
+            self.assertNotIn("正式下載", page)
+            self.assertNotIn("Get on Google Play", page)
+        self.assertIn("同一個 Google 帳號", distribution.markup(item, "zh"))
+        self.assertIn("same Google account", distribution.markup(item, "en"))
 
     def test_actual_generator_and_escaping(self):
         works = json.loads((ROOT / "content/works.json").read_text(encoding="utf-8"))
