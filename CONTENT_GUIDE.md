@@ -18,6 +18,12 @@ The website is intentionally academic and selective: real, public evidence matte
 
 Sveltia CMS uses a repository-limited GitHub token with **Contents: Read and write**. Keep the token private. Every CMS save commits to `cms-staging`; the public website deploys only when a reviewed PR is merged into `main`. A new `published:false` entry is hidden from the website, but **NOT** from this public GitHub repo; keep confidential material outside this repo.
 
+## Project testing and download links
+
+In **Research and Projects**, select a project (for example PixelFit). All five optional fields are independent: tester signup/group, Android beta opt-in, iOS public TestFlight, Google Play listing, and App Store listing. The public case study renders bilingual testing and download sections only when a valid link is present. Leave fields empty until the corresponding channel is genuinely available. Android can be released while iOS remains in beta; remove the beta link when recruitment closes. Test links are not store release links. The existing project status remains separately editor-managed.
+
+Enter only public HTTPS links approved for public sharing. Never place private invitations, individual tester emails, authentication tokens or unreleased listing URLs in this public repository. Store links must point to the actual published app on the official domain; URL shape validation does not verify listing availability. Follow the usual staging review and publish workflow.
+
 ## Draft → Review → Publish (staging-branch workflow)
 
 **CMS editor:** [Open CMS](https://gule7309.github.io/yuhisang.lo/admin/) · **Release steps:** [Publishing guide](https://gule7309.github.io/yuhisang.lo/admin/publish.html)
