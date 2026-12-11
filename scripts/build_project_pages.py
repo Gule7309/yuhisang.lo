@@ -13,6 +13,7 @@ import re
 from pathlib import Path
 
 from image_dimensions import image_size_attrs
+import project_distribution
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -587,6 +588,7 @@ def details(item: dict, profile: dict, lang: str) -> str:
         f'<span class="case-year">{escape(item.get("year") or "")}</span></div>'
         f'<p class="case-lead">{escape(summary)}</p>'
         + tags(item) + resource_links(item, lang) + universe_link(slug, lang)
+        + project_distribution.markup(item, lang)
         + (f'<a class="case-technical-jump" href="#architecture">'
            f'{icon("bi-diagram-3")}{escape(LABELS[lang]["technical_jump"])}</a>'
            if technical_rows(item, "architecture_layers") else "")

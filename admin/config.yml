@@ -298,6 +298,36 @@ collections:
           - {name: caption_zh, label: Caption Chinese, widget: string, required: false}
       - {name: github, label: GitHub URL, widget: string, required: false}
       - {name: demo, label: Demo URL, widget: string, required: false}
+      - name: test_group_url
+        label: Public tester signup / 公開測試群組
+        widget: string
+        required: false
+        hint: Public HTTPS signup or invitation page only. Do not enter private invitations, tokens or email lists. Blank hides the button.
+      - name: android_beta_url
+        label: Android beta opt-in / Android 測試
+        widget: string
+        required: false
+        hint: Google Play public tester opt-in URL (play.google.com/apps/testing/package). Blank hides the button.
+      - name: android_beta_download_url
+        label: Android beta download (testers only) / Android 測試版下載
+        widget: string
+        required: false
+        hint: Google Play listing for enrolled testers, not a public release. Blank hides the button.
+      - name: ios_beta_url
+        label: iOS public TestFlight / iOS 測試
+        widget: string
+        required: false
+        hint: Public TestFlight join URL only (testflight.apple.com/join/code). Blank hides the button.
+      - name: play_store_url
+        label: Google Play listing / Android 正式下載
+        widget: string
+        required: false
+        hint: Only enter a verified public app listing after release. Blank hides the button.
+      - name: app_store_url
+        label: App Store listing / iOS 正式下載
+        widget: string
+        required: false
+        hint: Only enter a verified public app listing after release. Blank hides the button.
       - {name: video_link, label: Public demo video URL, widget: string, required: false}
       - {name: paper, label: Paper URL, widget: string, required: false}
       - name: featured
